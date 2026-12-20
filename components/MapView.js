@@ -2,18 +2,22 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { House, LoaderCircle, Minus, Plus, RotateCw } from 'lucide-react';
+import { House, LoaderCircle, RotateCw } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { Map as MapLibreMap, Marker, setWorkerUrl } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { addBuildings, showBuildings } from '@/lib/buildings';
+import { flatPixel } from '@/lib/camera';
 import { MAP, STATUS_LABELS } from '@/lib/config';
 import { clusterGroups, groupByLocation } from '@/lib/geo';
 import { getStatus, initials } from '@/lib/jobs';
 import { applyDarkMap } from '@/lib/map-theme';
 import { drawTransit, loadLogos } from '@/lib/transit-map';
 import { Salary } from './Badges';
+import { MapControls } from './MapControls';
 import { useTracking } from './TrackingProvider';
 import { TransitControl, transitIds, useTransit } from './Transit';
+import { useTrackpadTwist } from './useTrackpadTwist';
 
 setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
 
@@ -24,7 +28,8 @@ function MapMarker({ map, lat, lng, raised, children }) {
     return () => marker.remove();
   }, [map, element, lat, lng]);
   useEffect(() => { element.className = `maplibregl-marker hover:z-30 focus-within:z-30 ${raised ? 'z-20' : 'z-10'}`; }, [element, raised]);
-  return createPortal(children, element);
+  // In 3D the pin stands above its point on a stem. It always faces the viewer.
+  return createPortal(<div className="pin">{children}<span aria-hidden className="pin-stem" /></div>, element);
 }
 
 function Pin({ cluster, selectedId, applications, onSelect, onOpen, expanded }) {
@@ -52,7 +57,7 @@ function Pin({ cluster, selectedId, applications, onSelect, onOpen, expanded }) 
         {single && status !== 'saved' && <span className="absolute -right-0.5 -bottom-0.5 size-3.5 rounded-full border-2 border-surface" style={{ background: `var(--status-${status})` }} />}
       </button>
       {single && (
-        <div aria-hidden className="pointer-events-none absolute bottom-full left-1/2 mb-2 hidden w-56 -translate-x-1/2 rounded-2xl border border-divider bg-surface p-3 text-left text-text shadow-xl group-focus-within:block group-hover:block">
+        <div aria-hidden className="pointer-events-none absolute bottom-full left-1/2 mb-2 panel panel-read hidden w-56 -translate-x-1/2 !rounded-2xl p-3 text-left text-text group-focus-within:block group-hover:block">
           <p className="text-sm leading-snug font-semibold">{single.title}</p>
           <p className="text-xs text-muted">{single.company.name}</p>
           <Salary salary={single.salary} className="mt-1 text-sm" />
@@ -80,12 +85,14 @@ export default function MapView({ jobs, selectedId, onSelect, picking, onPick, p
   const [styleReady, setStyleReady] = useState(false);
   const transit = useTransit();
   const [drawnLines, setDrawnLines] = useState(0);
+  const [tilted, setTilted] = useState(false);
+  useTrackpadTwist(map);
 
   const fit = useCallback((target, members, animate = true) => {
     if (members.length === 0) return;
     const lngs = members.map((group) => group.lng);
     const lats = members.map((group) => group.lat);
-    target.fitBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]], { padding: 56, maxZoom: 16, duration: animate ? 600 : 0 });
+    target.fitBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]], { padding: 56, maxZoom: 16, bearing: target.getBearing(), duration: animate ? 600 : 0 });
   }, []);
 
   useEffect(() => {
@@ -103,20 +110,20 @@ export default function MapView({ jobs, selectedId, onSelect, picking, onPick, p
         minZoom: MAP.minZoom,
         maxZoom: MAP.maxZoom,
         attributionControl: { compact: true },
-        dragRotate: false,
-        pitchWithRotate: false,
-        touchPitch: false,
+        maxPitch: MAP.tilt.max,
+        dragRotate: { around: 'pointer' },
+        pitchWithRotate: false, // turning must not leave 2D by accident; the tilt has its own control
       });
     } catch { clearTimeout(slow); setState('failed'); return undefined; }
     currentStyle.current = initial.current.style;
-    instance.touchZoomRotate.disableRotation();
-    instance.keyboard.disableRotation();
     instance.setPadding(initial.current.padding);
     fit(instance, initial.current.groups, false);
     instance.on('error', fail);
     instance.on('style.load', () => {
       loaded = true;
-      if (currentStyle.current === MAP.styles.dark) applyDarkMap(instance);
+      const dark = currentStyle.current === MAP.styles.dark;
+      if (dark) applyDarkMap(instance);
+      addBuildings(instance, dark ? 'dark' : 'light', instance.getPitch() > 0);
       setStyleReady(true);
     });
     // The first drawn tile is enough to use the map; 'load' would wait for every tile.
@@ -126,6 +133,8 @@ export default function MapView({ jobs, selectedId, onSelect, picking, onPick, p
       instance.off('sourcedata', onTile);
     };
     instance.on('sourcedata', onTile);
+    instance.on('pitch', () => setTilted(instance.getPitch() > 0));
+    setTilted(false);
     setMap(instance);
     return () => { clearTimeout(slow); setMap(null); setStyleReady(false); instance.remove(); };
   }, [attempt, fit]);
@@ -138,6 +147,8 @@ export default function MapView({ jobs, selectedId, onSelect, picking, onPick, p
       map.setStyle(style, { diff: false });
     }
   }, [map, style]);
+
+  useEffect(() => { if (map && styleReady) showBuildings(map, tilted); }, [map, styleReady, tilted]);
 
   // A new style removes every added layer, so the lines are drawn again after each one loads.
   useEffect(() => {
@@ -158,7 +169,7 @@ export default function MapView({ jobs, selectedId, onSelect, picking, onPick, p
 
   useEffect(() => {
     if (!map) return undefined;
-    const update = () => setClusters(clusterGroups(groups, ({ lng, lat }) => map.project([lng, lat])));
+    const update = () => setClusters(clusterGroups(groups, (group) => flatPixel(group, map.getZoom())));
     const close = () => setOpenKey(null);
     update();
     map.on('zoomend', update);
@@ -186,13 +197,13 @@ export default function MapView({ jobs, selectedId, onSelect, picking, onPick, p
   };
 
   return (
-    <div className="absolute inset-0" data-map-state={state} data-transit-lines={drawnLines} style={{ '--attribution-right': `${padding.right > 100 ? padding.right : 0}px`, '--attribution-bottom': `${padding.bottom > 100 ? padding.bottom - 8 : 0}px` }}>
+    <div className="absolute inset-0" data-map-state={state} data-map-tilted={tilted} data-transit-lines={drawnLines} style={{ '--attribution-right': `${padding.right > 100 ? padding.right : 0}px`, '--attribution-bottom': `${padding.bottom > 100 ? padding.bottom - 8 : 0}px` }}>
       <div ref={container} className="size-full bg-bg" aria-label="Map of jobs in Bangkok" role="region" />
       {map && !failed && clusters.map((cluster) => (
         <MapMarker key={cluster.key} map={map} lat={cluster.lat} lng={cluster.lng} raised={openKey === cluster.key || cluster.jobs.some((job) => job.id === selectedId)}>
           <Pin cluster={cluster} selectedId={selectedId} applications={applications} onSelect={onSelect} onOpen={open} expanded={openKey === cluster.key} />
           {openKey === cluster.key && (
-            <div className="absolute bottom-full left-1/2 mb-2 w-60 -translate-x-1/2 rounded-2xl border border-divider bg-surface p-2 text-text shadow-xl">
+            <div className="absolute bottom-full left-1/2 panel panel-read mb-2 w-60 -translate-x-1/2 !rounded-2xl p-2 text-text">
               <p className="px-2 pt-1 pb-1 text-xs text-muted">{cluster.jobs.length} jobs at {cluster.jobs[0].company.name}</p>
               {cluster.jobs.map((job) => (
                 <button key={job.id} type="button" onClick={(event) => { event.stopPropagation(); setOpenKey(null); onSelect(job.id); }} className="block min-h-11 w-full rounded-lg px-2 text-left text-sm font-medium hover:bg-hover">{job.title}</button>
@@ -207,11 +218,9 @@ export default function MapView({ jobs, selectedId, onSelect, picking, onPick, p
         </MapMarker>
       )}
       {map && !failed && (
-        <div className="panel absolute top-20 right-3 z-10 flex has-aria-expanded:z-30 flex-col !rounded-full lg:top-auto lg:right-4 lg:bottom-12" style={{ marginRight: padding.right > 100 ? padding.right : 0 }}>
+        <MapControls map={map} style={{ marginRight: padding.right > 100 ? padding.right : 0, '--controls-top': picking ? '80px' : '12px', '--controls-bottom': `${padding.bottom + 28}px` }}>
           <TransitControl prefs={transit.prefs} change={transit.change} />
-          <button type="button" aria-label="Zoom in" onClick={() => map.zoomIn()} className="btn btn-icon"><Plus size={18} aria-hidden /></button>
-          <button type="button" aria-label="Zoom out" onClick={() => map.zoomOut()} className="btn btn-icon"><Minus size={18} aria-hidden /></button>
-        </div>
+        </MapControls>
       )}
       {(state === 'loading' || state === 'slow') && (
         <div className="pointer-events-none absolute inset-0 grid place-items-center" style={{ paddingTop: padding.top, paddingBottom: padding.bottom, paddingLeft: padding.left, paddingRight: padding.right }}>

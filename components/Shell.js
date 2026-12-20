@@ -28,7 +28,7 @@ export function Shell({ children }) {
 
   return (
     <>
-      <header className={`hidden h-16 items-center justify-between px-4 lg:flex ${onMap ? 'pointer-events-none fixed inset-x-0 top-0 z-20 *:pointer-events-auto' : 'sticky top-0 z-20 border-b border-divider bg-surface'}`}>
+      <header className={`hidden h-16 items-center justify-between px-4 lg:flex ${onMap ? 'pointer-events-none fixed inset-x-0 top-0 z-20 *:pointer-events-auto' : 'panel panel-read panel-bar sticky top-0 z-20'}`}>
         <div className={onMap ? 'panel flex h-12 items-center !rounded-full px-4' : 'flex w-40 items-center'}><Logo /></div>
         <nav aria-label="Main" className={`flex gap-1 rounded-full p-1 ${onMap ? 'panel !rounded-full' : 'bg-hover'}`}>
           {LINKS.map(([href, label]) => (
@@ -46,7 +46,7 @@ export function Shell({ children }) {
 
       {children}
 
-      <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-divider bg-surface lg:hidden" style={{ height: 'var(--nav-height)', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
+      <nav aria-label="Main" className="panel panel-read panel-bar fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 lg:hidden" style={{ height: 'var(--nav-height)', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
         {LINKS.map(([href, label, Icon]) => (
           <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={`flex flex-col items-center justify-center gap-1 text-xs ${isActive(href) ? 'font-semibold text-primary' : 'text-muted'}`}><Icon size={20} aria-hidden />{label}</Link>
         ))}
