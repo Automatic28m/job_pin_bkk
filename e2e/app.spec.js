@@ -1,0 +1,256 @@
+import { readFile } from 'node:fs/promises';
+import { expect, test } from '@playwright/test';
+
+const PHONE = { width: 360, height: 740 };
+const SIZES = [PHONE, { width: 768, height: 1024 }, { width: 1440, height: 900 }];
+const pins = (page) => page.locator('.maplibregl-marker button');
+const mapReady = (page) => expect(pins(page).first()).toBeVisible({ timeout: 20_000 });
+const noSidewaysScroll = async (page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+
+for (const viewport of SIZES) {
+  test.describe(`${viewport.width}px`, () => {
+    test.use({ viewport });
+
+    test('every page shows 14 jobs without sideways scrolling or errors', async ({ page }) => {
+      const errors = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      await page.goto('/');
+      await mapReady(page);
+      await expect(page.getByText('14 jobs', { exact: true })).toBeVisible();
+      await noSidewaysScroll(page);
+      await page.goto('/jobs/');
+      await expect(page.getByRole('heading', { level: 2 }).filter({ visible: true })).toHaveCount(14);
+      await noSidewaysScroll(page);
+      await page.goto('/dashboard/');
+      await expect(page.locator('dl dd').first()).toHaveText('14');
+      await expect(page.locator('tbody tr')).toHaveCount(14);
+      await noSidewaysScroll(page);
+      expect(errors).toEqual([]);
+    });
+
+    test('opens a job, tracks it and keeps it after a reload', async ({ page }) => {
+      await page.goto('/?job=jobthai-1974759');
+      const detail = page.getByRole('article');
+      await expect(detail.getByRole('heading', { name: 'AI Engineer' })).toBeVisible();
+      await detail.getByRole('combobox', { name: /Status for/ }).selectOption('applied');
+      await detail.getByLabel('Notes').fill('Call HR');
+      await expect(detail.getByLabel('Applied on')).not.toHaveValue('');
+      await page.reload();
+      await expect(page.getByRole('combobox', { name: /Status for/ })).toHaveValue('applied');
+      await expect(page.getByLabel('Notes')).toHaveValue('Call HR');
+      await page.goto('/dashboard/');
+      await expect(page.locator('dl dd').nth(1)).toHaveText('1');
+    });
+  });
+}
+
+test.describe('desktop', () => {
+  test.use({ viewport: SIZES[2] });
+
+  test('map pins cover all jobs and the shared address offers both jobs', async ({ page }) => {
+    await page.goto('/?job=jobthai-1974717');
+    await mapReady(page);
+    const shared = page.getByRole('button', { name: '2 jobs at Chit Lom, Pathum Wan' });
+    await shared.click({ timeout: 10_000 });
+    await page.locator('.maplibregl-marker').getByRole('button', { name: 'AI Pipeline Engineer' }).click();
+    await expect(page).toHaveURL(/jobthai-1974720/);
+    await expect(page.getByRole('article')).toContainText('AI Pipeline Engineer');
+  });
+
+  test('zooms with buttons, wheel and drag', async ({ page }) => {
+    await page.goto('/');
+    await mapReady(page);
+    const positions = () => pins(page).evaluateAll((list) => list.map((pin) => { const { x, y } = pin.getBoundingClientRect(); return [pin.ariaLabel, Math.round(x), Math.round(y)]; }));
+    const start = await positions();
+    await page.mouse.move(800, 300);
+    await page.mouse.down();
+    await page.mouse.move(700, 380, { steps: 8 });
+    await page.mouse.up();
+    await expect.poll(positions).not.toEqual(start);
+    await page.waitForTimeout(800);
+    const dragged = await positions();
+    await page.getByRole('button', { name: 'Zoom in' }).click();
+    await expect.poll(positions).not.toEqual(dragged);
+    await page.waitForTimeout(800);
+    const zoomed = await positions();
+    await page.mouse.move(700, 380);
+    await page.mouse.wheel(0, -400);
+    await expect.poll(positions).not.toEqual(zoomed);
+  });
+
+  test('labels estimates and approximate places, and puts CPF in Nong Chok', async ({ page }) => {
+    await page.goto('/?job=jobthai-1974184');
+    const detail = page.getByRole('article');
+    await expect(detail).toContainText('Nong Chok · Approximate location');
+    await expect(detail).toContainText('Estimate');
+    await expect(detail).toContainText('Estimated salary per month');
+    await page.goto('/jobs/');
+    const unlabelled = await page.locator('li.card').evaluateAll((cards) => cards.filter((card) => card.textContent.includes('฿') && !/Posted|Estimate/.test(card.textContent)).length);
+    expect(unlabelled).toBe(0);
+  });
+
+  test('shows the transit lines, hides one or all of them and remembers the choice', async ({ page }) => {
+    const drawn = (count) => expect(page.locator('[data-transit-lines]')).toHaveAttribute('data-transit-lines', String(count), { timeout: 30_000 });
+    await page.goto('/');
+    await drawn(10);
+    await page.getByRole('button', { name: 'Transit lines' }).click();
+    const panel = page.getByRole('group', { name: 'Transit lines' });
+    await expect(panel.getByRole('checkbox')).toHaveCount(10);
+    await panel.getByRole('checkbox', { name: 'MRT Pink Line' }).uncheck();
+    await drawn(9);
+    await page.reload();
+    await drawn(9);
+    await page.getByRole('button', { name: 'Transit lines' }).click();
+    await page.getByRole('switch', { name: 'Show transit lines' }).click();
+    await drawn(0);
+    await page.getByRole('switch', { name: 'Show transit lines' }).click();
+    await drawn(9);
+    await page.keyboard.press('Escape');
+    await expect(panel).toHaveCount(0);
+  });
+
+  test('keeps the transit lines after the theme changes', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/');
+    const map = page.locator('[data-transit-lines="10"]');
+    await expect(map).toBeVisible({ timeout: 30_000 });
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect(page.locator('[data-transit-lines="0"]')).toBeAttached();
+    await expect(map).toBeVisible({ timeout: 30_000 });
+  });
+
+  test('shows the nearest station with its logo in the job details', async ({ page }) => {
+    await page.goto('/?job=jobthai-1974717');
+    const nearest = page.getByRole('article').getByRole('paragraph').filter({ hasText: 'Nearest station' });
+    await expect(nearest).toContainText('Chit Lom');
+    await expect(nearest).toContainText(/\d m straight line/);
+    await expect(nearest.getByRole('img', { name: 'BTS Sukhumvit Line' })).toBeVisible();
+  });
+
+  test('ignores an unknown job id', async ({ page }) => {
+    await page.goto('/?job=does-not-exist');
+    await mapReady(page);
+    await expect(page.getByRole('article')).toHaveCount(0);
+  });
+
+  test('filters, shows an empty state and clears it', async ({ page }) => {
+    await page.goto('/jobs/');
+    await page.getByRole('button', { name: /^Open/ }).click();
+    await expect(page.locator('li.card')).toHaveCount(6);
+    await page.getByRole('searchbox').fill('zzzz');
+    await expect(page.getByText('No jobs match these filters.')).toBeVisible();
+    await page.getByRole('button', { name: 'Clear filters' }).click();
+    await expect(page.locator('li.card')).toHaveCount(14);
+  });
+
+  test('follows the system theme until the user chooses one', async ({ page }) => {
+    const styles = [];
+    page.on('request', (request) => { if (request.url().includes('/styles/')) styles.push(request.url().split('/').pop()); });
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/');
+    await mapReady(page);
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(page.locator('html')).not.toHaveClass(/dark/);
+    await expect.poll(() => styles).toEqual(['dark', 'positron']);
+    await page.getByRole('button', { name: 'Settings' }).first().click();
+    await page.getByText('Dark', { exact: true }).click();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    await page.reload();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+  });
+
+  test('moves a backup to another device and rejects a broken file', async ({ page, browser, baseURL }) => {
+    await page.goto('/?job=jobthai-1974759');
+    await page.getByRole('combobox', { name: /Status for/ }).selectOption('interview');
+    await page.getByLabel('Interview').fill('2099-01-12T10:00');
+    await page.getByRole('button', { name: 'Settings' }).first().click();
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Export' }).click();
+    const file = await (await download).path();
+    expect(JSON.parse(await readFile(file, 'utf8')).applications['jobthai-1974759'].status).toBe('interview');
+
+    const other = await (await browser.newContext({ baseURL, viewport: SIZES[2] })).newPage();
+    await other.goto('/dashboard/');
+    await other.getByRole('button', { name: 'Settings' }).first().click();
+    await other.locator('input[type=file]').setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{oops') });
+    await expect(other.getByText('Nothing was changed.')).toBeVisible();
+    await other.locator('input[type=file]').setInputFiles({ name: 'ok.json', mimeType: 'application/json', buffer: await readFile(file) });
+    await expect(other.getByText('Imported 1 record.')).toBeVisible();
+    await other.getByRole('button', { name: 'Close settings' }).click();
+    await expect(other.locator('dl dd').nth(2)).toHaveText('1');
+    await expect(other.getByText('Interview · Ricoh (Thailand)')).toBeVisible();
+  });
+
+  test('sets home on the map and shows straight-line distances', async ({ page }) => {
+    await page.goto('/');
+    await mapReady(page);
+    await page.getByRole('button', { name: 'Settings' }).first().click();
+    await page.getByRole('button', { name: 'Set on map' }).click();
+    await expect(page.getByText('Tap the map to set your home.')).toBeVisible();
+    await page.mouse.click(1200, 800);
+    await expect(page.getByRole('img', { name: 'Home' })).toBeVisible();
+    await expect(page.getByText(/km straight line/).first()).toBeVisible();
+  });
+
+  test('keeps the list working when the map cannot load', async ({ page }) => {
+    await page.route('https://tiles.openfreemap.org/**', (route) => route.abort());
+    await page.goto('/');
+    await expect(page.getByText('The map could not load.')).toBeVisible();
+    await page.getByRole('button', { name: /ETDA/ }).click();
+    await expect(page.getByRole('article')).toContainText('ETDA');
+    await page.unroute('https://tiles.openfreemap.org/**');
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await mapReady(page);
+  });
+
+  test('says that the map is loading when the map server is slow', async ({ page }) => {
+    await page.route('https://tiles.openfreemap.org/**', () => {});
+    await page.goto('/');
+    await expect(page.getByText('Loading map')).toBeVisible();
+    await expect(page.getByText('Still loading the map. You can use the job list now.')).toBeVisible({ timeout: 12_000 });
+  });
+
+  test('warns when site storage is blocked', async ({ page }) => {
+    await page.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); } }); });
+    await page.goto('/jobs/');
+    await expect(page.getByText('This browser blocks site storage.')).toBeVisible();
+    await expect(page.locator('li.card')).toHaveCount(14);
+  });
+});
+
+test.describe('phone', () => {
+  test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
+
+  test('draws the map and keeps its attribution visible', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.goto('/');
+    await expect(page.locator('[data-map-state=ready]')).toBeVisible({ timeout: 100_000 });
+    const attribution = await page.locator('.maplibregl-ctrl-attrib').boundingBox();
+    const sheet = await page.getByRole('region', { name: 'Job list' }).boundingBox();
+    expect(attribution.y + attribution.height).toBeLessThanOrEqual(sheet.y);
+    await expect(page.getByRole('region', { name: 'Job list' })).toHaveCSS('backdrop-filter', 'none');
+  });
+
+  test('the sheet expands, collapses and drags, and Back closes a job', async ({ page }) => {
+    await page.goto('/');
+    await mapReady(page);
+    const sheet = page.getByRole('region', { name: 'Job list' });
+    const height = async () => (await sheet.boundingBox()).height;
+    const half = await height();
+    await page.getByRole('button', { name: 'Expand panel' }).click();
+    await expect.poll(height).toBeGreaterThan(half + 100);
+    await page.getByRole('button', { name: 'Collapse panel' }).click();
+    await expect.poll(height).toBe(148);
+    const handle = await page.getByRole('button', { name: 'Expand panel' }).boundingBox();
+    await page.mouse.move(180, handle.y + 10);
+    await page.mouse.down();
+    await page.mouse.move(180, 330, { steps: 6 });
+    await page.mouse.up();
+    await expect.poll(async () => Math.abs((await height()) - half)).toBeLessThan(3);
+    await page.getByRole('button', { name: /Ricoh/ }).last().click();
+    await expect(page.getByRole('article')).toBeVisible();
+    await page.goBack();
+    await expect(page.getByRole('article')).toHaveCount(0);
+  });
+});

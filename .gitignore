@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+test-results/
+playwright-report/
+.DS_Store
+._*
+.env*
+jobpin-backup-*.json
+public/maplibre/
+.wrangler/

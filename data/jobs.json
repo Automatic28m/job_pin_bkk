@@ -1,0 +1,1014 @@
+[
+  {
+    "id": "jobthai-1993007",
+    "sourceUrl": "https://www.jobthai.com/th/job/1993007",
+    "postingStatus": "open",
+    "postedUpdatedAt": "2026-12-18",
+    "checkedAt": "2026-12-20",
+    "title": "AI Programme Engineer",
+    "category": "AI Engineer",
+    "company": {
+      "name": "Precision Control (Thailand)",
+      "description": "Process control and instrumentation company that also builds solar energy projects. Established in 1994.",
+      "website": "https://www.pc-thai.com/",
+      "size": {
+        "text": "Estimates conflict: 11-20 or 51-200 employees; about USD 1.1M revenue",
+        "origin": "research",
+        "confidence": "low",
+        "sourceUrl": "https://prospeo.io/c/precision-control-thailand-revenue"
+      }
+    },
+    "salary": {
+      "min": 30000,
+      "max": 50000,
+      "postedText": "Negotiable",
+      "origin": "research",
+      "confidence": "low",
+      "basis": "Inferred from a similar posted AI Engineer salary and general junior developer rates. No published figure exists for AI Engineers with 0-3 years of experience.",
+      "sourceUrl": "https://www.secondtalent.com/developer-rate-card/thailand/"
+    },
+    "experience": {
+      "minYears": 0,
+      "maxYears": null,
+      "field": "AI or software; about 1 year of work, internship or projects preferred",
+      "newGraduate": true
+    },
+    "english": "Reads English technical documents; Thai and English skills",
+    "summary": "Build AI applications, internal tools and prototypes such as knowledge assistants, technical chatbots and document search for engineering teams.",
+    "qualifications": [
+      "Bachelor's degree in computing, AI, data, electrical or related field",
+      "Basic Python; familiar with APIs, JSON and Git",
+      "LLM APIs, prompt design, databases, cloud or RAG are a plus",
+      "Works well with technical and non-technical teams"
+    ],
+    "originalText": {
+      "language": "th",
+      "description": "• พัฒนาแอปพลิเคชัน AI เครื่องมือภายใน ระบบอัตโนมัติ และต้นแบบที่ใช้งานได้จริง เช่น ผู้ช่วยค้นหาความรู้ แชตบอตทางเทคนิค และเครื่องมือค้นหาเอกสาร โดยใช้ Python และแพลตฟอร์มหรือ API ด้าน AI ที่เหมาะสม\n• ทำงานร่วมกับวิศวกรเพื่อระบุกรณีการใช้งานด้านระบบควบคุมกระบวนการ เครื่องมือวัด พลังงานหมุนเวียน เอกสารทางเทคนิค และข้อมูลการปฏิบัติงาน พร้อมจัดเตรียมข้อมูลสำหรับการค้นหาด้วย AI และโซลูชัน RAG ตามความเหมาะสม\n• ทดสอบความถูกต้อง ความน่าเชื่อถือ ความปลอดภัย และการใช้งานของแอปพลิเคชัน AI บันทึกข้อจำกัดและปรับปรุงผลลัพธ์ตามความคิดเห็นของผู้ใช้\n• ปฏิบัติตามแนวทางพัฒนาซอฟต์แวร์ เช่น การควบคุมเวอร์ชัน การทดสอบ และการจัดทำเอกสาร รวมถึงประสานงานกับทีมวิศวกรรมก่อนเชื่อมต่อเครื่องมือ AI เข้ากับระบบปฏิบัติการจริง",
+      "qualifications": [
+        "สำเร็จการศึกษาระดับปริญญาตรีสาขาวิทยาการคอมพิวเตอร์ วิศวกรรมซอฟต์แวร์ ปัญญาประดิษฐ์ วิทยาการข้อมูล เทคโนโลยีสารสนเทศ วิศวกรรมไฟฟ้า/เครื่องมือวัด หรือสาขาที่เกี่ยวข้อง ยินดีรับผู้มีวุฒิระดับบัณฑิตศึกษาหรือสูงกว่า",
+        "ยินดีรับนักศึกษาจบใหม่ ประสบการณ์ที่เกี่ยวข้อง การฝึกงาน หรือผลงานโครงการประมาณ 1 ปีจะได้รับการพิจารณาเป็นพิเศษ ผู้สมัครระดับบัณฑิตศึกษาที่มีผลงานโครงการโดดเด่นอาจได้รับการพิจารณาแม้มีประสบการณ์",
+        "มีความรู้พื้นฐานในการใช้ Python และคุ้นเคยกับ API, JSON และ Git;มีประสบการณ์ด้าน LLM API การออกแบบพรอมป์ต ฐานข้อมูล คลาวด์ หรือ RAG จะได้รับการพิจารณาเป็นพิเศษ",
+        "มีทักษะการแก้ปัญหาและการสื่อสาร สามารถทำงานร่วมกับทีมเทคนิคและผู้ที่ไม่ใช่สายเทคนิคได้ รวมถึงอ่านเอกสารทางเทคนิคภาษาอังกฤษ ทักษะภาษาไทยและอังกฤษ"
+      ]
+    },
+    "location": {
+      "label": "Ram Inthra, Bang Khen",
+      "lat": 13.86841502,
+      "lng": 100.60769963,
+      "precision": "exact",
+      "note": null,
+      "stations": [
+        {
+          "line": "MRT",
+          "name": "Ram Inthra 3",
+          "meters": 693
+        }
+      ]
+    },
+    "tags": []
+  },
+  {
+    "id": "jobthai-1974759",
+    "sourceUrl": "https://www.jobthai.com/th/job/1974759",
+    "postingStatus": "open",
+    "postedUpdatedAt": "2026-12-18",
+    "checkedAt": "2026-12-20",
+    "title": "AI Engineer",
+    "category": "AI Engineer",
+    "company": {
+      "name": "Ricoh (Thailand)",
+      "description": "Office equipment and digital services company, part of Ricoh of Japan.",
+      "website": "http://www.ricoh.co.th",
+      "size": {
+        "text": "501-1,000 employees",
+        "origin": "research",
+        "confidence": "medium",
+        "sourceUrl": "https://www.zoominfo.com/c/ricoh-ltd/405970766"
+      }
+    },
+    "salary": {
+      "min": 35000,
+      "max": 55000,
+      "postedText": null,
+      "origin": "posting",
+      "confidence": "high",
+      "basis": null,
+      "sourceUrl": null
+    },
+    "experience": {
+      "minYears": 0,
+      "maxYears": 3,
+      "field": "Software development",
+      "newGraduate": null
+    },
+    "english": "Able to communicate effectively in English",
+    "summary": "Design and maintain AI-powered and full-stack web applications, from requirements with customers through deployment and support.",
+    "qualifications": [
+      "Bachelor's degree in computing, data science or related field",
+      "Python and web application development",
+      "RESTful APIs; SQL or NoSQL databases",
+      "Knowledge of Azure, AWS or GCP"
+    ],
+    "originalText": {
+      "language": "en",
+      "description": "- Design, develop, enhance, and maintain AI-powered applications and solutions to meet business objectives and customer requirements.\n- Research, evaluate, and implement emerging AI technologies to improve product capabilities, functionality, and performance.\n- Design, develop, and maintain full-stack web applications, including frontend, backend, RESTful APIs, and integration with AI services and third-party systems.\n- Analyze, troubleshoot, and resolve technical issues while optimizing application performance, system reliability, scalability, and security.\n- Support application deployment, cloud operations, and solution implementation throughout the project lifecycle, including Development, Pre-Production, Go-Live, Support, and After-Sales phases.\n- Collaborate with customers and business partners to gather requirements, provide technical consultation, and recommend appropriate solutions and product enhancements.\n- Coordinate and collaborate with internal cross-functional teams, overseas teams, customers, and business partners to ensure successful project execution and delivery.",
+      "qualifications": [
+        "Bachelor's degree in computer science, Computer Engineering, Software Engineering, Data Science, or a related field.",
+        "0-3 years of experience in Software Development.",
+        "Proficiency in Python programming.",
+        "Experience in Web Application Development.",
+        "Understanding of RESTful APIs.",
+        "Knowledge of SQL and/or NoSQL databases.",
+        "Strong analytical and problem-solving skills.",
+        "Good communication and stakeholder management skills.",
+        "Ability to communicate effectively in English.",
+        "Knowledge of cloud platforms such as Azure, AWS, or GCP."
+      ]
+    },
+    "location": {
+      "label": "On Nut Road, Prawet",
+      "lat": 13.71850921,
+      "lng": 100.66551447,
+      "precision": "exact",
+      "note": null,
+      "stations": []
+    },
+    "tags": [
+      "Online interview"
+    ]
+  },
+  {
+    "id": "jobthai-1974720",
+    "sourceUrl": "https://www.jobthai.com/th/job/1974720",
+    "postingStatus": "open",
+    "postedUpdatedAt": "2026-12-14",
+    "checkedAt": "2026-12-20",
+    "title": "AI Pipeline Engineer",
+    "category": "ML & Data",
+    "company": {
+      "name": "OxygenAI",
+      "description": "Builds AI solutions with computer vision, deep learning and data science for transportation, media and finance clients.",
+      "website": "https://www.oxygenai.com/",
+      "size": {
+        "text": "1-10 employees; founded 2017",
+        "origin": "research",
+        "confidence": "low",
+        "sourceUrl": "https://sgpgrid.com/company/oxygenai-ID0000"
+      }
+    },
+    "salary": {
+      "min": 40000,
+      "max": 80000,
+      "postedText": "Negotiable",
+      "origin": "research",
+      "confidence": "medium",
+      "basis": "Adecco Thailand Salary Guide 2026: Data Scientist / Data Engineer, 0-3 years (closest role)",
+      "sourceUrl": "https://www.adecco.com/-/jssmedia/Project/Adecco/AdeccoTH/adeccothailand_salaryguide2026"
+    },
+    "experience": {
+      "minYears": null,
+      "maxYears": null,
+      "field": "Git and infrastructure automation experience expected; years not stated",
+      "newGraduate": null
+    },
+    "english": null,
+    "summary": "Develop, deploy and maintain machine learning pipelines, and connect them with databases and dashboards.",
+    "qualifications": [
+      "Bachelor's degree in Computer Engineering or Computer Science",
+      "Clean, efficient Python; Git",
+      "Docker; Kubernetes or OpenShift is a plus",
+      "Infrastructure automation such as Ansible"
+    ],
+    "originalText": {
+      "language": "en",
+      "description": "• Develop machine learning pipelines, including the design, implementation, deployment, and maintenance of these systems.\n• Collaborate with the full-stack team to ensure seamless integration of AI pipelines and databases with dashboards.\n• Monitor and optimize pipeline performance to ensure fast, reliable, and scalable delivery.\n• Develop tools and scripts to automate repetitive tasks and improve pipeline efficiency.\n• Maintain and update infrastructure as code (IaC) templates for environments.\n• Ensure the security and compliance of the pipeline and deployed software systems.\n• Continuously evaluate and improve existing pipeline infrastructure to support evolving needs.\n• Troubleshoot and resolve issues related to pipeline failures, system performance, and integration problems.",
+      "qualifications": [
+        "Bachelor’s degree in Computer Engineering and Computer Science",
+        "Proficiency in writing clean and efficient code in Python.",
+        "Experience with version control systems, primarily Git.",
+        "Familiarity with containerization (Docker); experienced with container orchestration (Kubernetes, OpenShift) is considered a plus.",
+        "Experience with infrastructure automation tools (e.g., Ansible).",
+        "Self-motivated with a keen interest in learning new technologies and solving complex problems.",
+        "Strong communication skills and the ability to collaborate in a fast-paced, dynamic start-up environment."
+      ]
+    },
+    "location": {
+      "label": "Chit Lom, Pathum Wan",
+      "lat": 13.7444044,
+      "lng": 100.54418398,
+      "precision": "exact",
+      "note": null,
+      "stations": [
+        {
+          "line": "BTS",
+          "name": "Chit Lom",
+          "meters": 243
+        },
+        {
+          "line": "BTS",
+          "name": "Phloen Chit",
+          "meters": 666
+        }
+      ]
+    },
+    "tags": []
+  },
+  {
+    "id": "jobthai-1974184",
+    "sourceUrl": "https://www.jobthai.com/th/job/1974184",
+    "postingStatus": "open",
+    "postedUpdatedAt": "2026-12-20",
+    "checkedAt": "2026-12-20",
+    "title": "AI Engineer - Industrial AI (New Graduate)",
+    "category": "AI Engineer",
+    "company": {
+      "name": "CP Foods (CPF)",
+      "description": "Agro-industrial and food company operating from animal feed to ready meals across Asia Pacific.",
+      "website": "https://careers.cp-hrexp.com/cpf",
+      "size": {
+        "text": "133,409 employees; THB 571,135M revenue (2025)",
+        "origin": "research",
+        "confidence": "high",
+        "sourceUrl": "https://www.cpfworldwide.com/storage/sustainability_report/CPF%20SD%20EN%202025-A4-20260330.pdf"
+      }
+    },
+    "salary": {
+      "min": 30000,
+      "max": 50000,
+      "postedText": "Company structure",
+      "origin": "research",
+      "confidence": "low",
+      "basis": "Inferred from a similar posted AI Engineer salary and general junior developer rates. No published figure exists for AI Engineers with 0-3 years of experience.",
+      "sourceUrl": "https://www.secondtalent.com/developer-rate-card/thailand/"
+    },
+    "experience": {
+      "minYears": 0,
+      "maxYears": null,
+      "field": "New graduate role; AI or ML projects and internships preferred",
+      "newGraduate": true
+    },
+    "english": null,
+    "summary": "Apply AI in factories: machine learning models, computer vision for quality inspection, and predictive maintenance.",
+    "qualifications": [
+      "Bachelor's degree in computer, software, robotics, electrical or data field",
+      "Python with Pandas, NumPy, Scikit-learn or PyTorch",
+      "Basics of machine learning, deep learning or computer vision",
+      "Able to work on site in Nong Chok",
+      "AI portfolio is a strong plus"
+    ],
+    "originalText": {
+      "language": "th",
+      "description": "- ศึกษา ออกแบบ และพัฒนาแนวทางการประยุกต์ใช้ AI เพื่อเพิ่มประสิทธิภาพในกระบวนการผลิตและการดำเนินงานในโรงงาน\n- พัฒนาและทดสอบโมเดล Machine Learning หรือ Deep Learning เพื่อแก้ไขปัญหาทางอุตสาหกรรมตามความต้องการของหน่วยงาน\n- วิเคราะห์ข้อมูลจากเครื่องจักร กระบวนการผลิต และระบบปฏิบัติงาน เพื่อค้นหารูปแบบและโอกาสในการปรับปรุงประสิทธิภาพ\n- สนับสนุนการพัฒนาระบบ Computer Vision สำหรับตรวจสอบคุณภาพสินค้า ตรวจจับข้อบกพร่อง หรือเฝ้าระวังกระบวนการผลิต\n- สนับสนุนการพัฒนาโซลูชัน Predictive Maintenance เพื่อวิเคราะห์แนวโน้มความผิดปกติและลดการหยุดทำงานของเครื่องจักร\n- ร่วมทดสอบและนำโซลูชัน AI ไปประยุกต์ใช้จริงในโรงงาน โดยทำงานร่วมกับทีมวิศวกรรม Automation และ IT\n- ติดตามผลการทำงานของโมเดล AI วิเคราะห์ความแม่นยำ และปรับปรุงประสิทธิภาพของระบบอย่างต่อเนื่อง\n- จัดทำเอกสารทางเทคนิค รายงานผลการวิเคราะห์ และนำเสนอผลลัพธ์ของโครงการต่อหน่วยงานที่เกี่ยวข้อง",
+      "qualifications": [
+        "สำเร็จการศึกษาระดับปริญญาตรี สาขาวิศวกรรมคอมพิวเตอร์ วิศวกรรมซอฟต์แวร์ วิศวกรรมหุ่นยนต์และระบบอัตโนมัติ วิศวกรรมไฟฟ้า วิทยาการคอมพิวเตอร์ วิทยาการข้อมูล หรือสาขาที่เกี่ยวข้อง",
+        "ยินดีรับนักศึกษาจบใหม่ โดยพิจารณาผู้สมัครที่มีโครงงานหรือประสบการณ์ฝึกงานด้าน AI, Machine Learning หรือ Data Analytics เป็นพิเศษ",
+        "มีพื้นฐานการเขียนโปรแกรมภาษา Python และการจัดการข้อมูล",
+        "มีความรู้พื้นฐานเกี่ยวกับ Artificial Intelligence (AI), Machine Learning หรือ Deep Learning",
+        "มีความสนใจในการนำ AI มาประยุกต์ใช้กับกระบวนการผลิตและงานวิศวกรรมในโรงงานอุตสาหกรรม",
+        "มีทักษะการคิดวิเคราะห์ การแก้ไขปัญหา และสามารถเรียนรู้เทคโนโลยีใหม่ ๆ ได้ดี",
+        "สามารถทำงานร่วมกับทีมวิศวกรรม ทีม IT และหน่วยงานที่เกี่ยวข้องได้",
+        "สามารถปฏิบัติงานประจำพื้นที่หนองจอก กรุงเทพมหานครได้",
+        "มีทักษะการเขียนโปรแกรม Python และใช้งานไลบรารี เช่น Pandas, NumPy, Scikit-learn หรือ PyTorch-",
+        "มีความรู้เกี่ยวกับ Machine Learning, Deep Learning หรือ Computer Vision- มีพื้นฐานการประมวลผลภาพ (Image Processing) และการวิเคราะห์ข้อมูลจากเซนเซอร์",
+        "มีความรู้เกี่ยวกับ SQL, Database หรือการจัดการข้อมูล",
+        "มีความเข้าใจเกี่ยวกับ IoT, Industrial Automation หรือ Smart Factory",
+        "มีประสบการณ์ทำโครงงานด้าน AI, Data Science, Computer Vision หรือ Predictive Analytics",
+        "มีผลงานหรือ Portfolio ที่แสดงให้เห็นถึงการพัฒนาโมเดล AI หรือการประยุกต์ใช้ AI แก้ไขปัญหาจริง จะได้รับการพิจารณาเป็นพิเศษ"
+      ]
+    },
+    "location": {
+      "label": "Nong Chok",
+      "lat": 13.8563097,
+      "lng": 100.8630753,
+      "precision": "approximate",
+      "note": "The posting pins the Silom head office, but the qualifications require working in Nong Chok. The exact plant address was not found.",
+      "stations": []
+    },
+    "tags": []
+  },
+  {
+    "id": "jobthai-1849827",
+    "sourceUrl": "https://www.jobthai.com/th/job/1849827",
+    "postingStatus": "open",
+    "postedUpdatedAt": "2026-12-19",
+    "checkedAt": "2026-12-20",
+    "title": "AI Analyst / AI Developer / AI Tester",
+    "category": "AI Engineer",
+    "company": {
+      "name": "QAi Consulting and Services",
+      "description": "Consulting company for business solutions, IT, quality assurance and training.",
+      "website": "http://www.qaiconsulting.com",
+      "size": {
+        "text": null,
+        "origin": "research",
+        "confidence": null,
+        "sourceUrl": null
+      }
+    },
+    "salary": {
+      "min": 30000,
+      "max": 50000,
+      "postedText": "Based on experience",
+      "origin": "research",
+      "confidence": "low",
+      "basis": "Inferred from a similar posted AI Engineer salary and general junior developer rates. No published figure exists for AI Engineers with 0-3 years of experience.",
+      "sourceUrl": "https://www.secondtalent.com/developer-rate-card/thailand/"
+    },
+    "experience": {
+      "minYears": 0,
+      "maxYears": null,
+      "field": "New graduates welcome; AI project experience is an advantage",
+      "newGraduate": true
+    },
+    "english": "Excellent command of English is an advantage",
+    "summary": "Three roles in one posting: analyse processes for AI, develop AI systems, or design software tests with AI tools.",
+    "qualifications": [
+      "Bachelor's degree in computing, AI, data science or statistics",
+      "AI and machine learning concepts, model training, data processing",
+      "Familiar with a cloud platform",
+      "Analytical thinking and communication"
+    ],
+    "originalText": {
+      "language": "en",
+      "description": "• Analyst current system and process for transforming to efficient process using AI\n• Develop AI system for support customer satisfaction improvement\n• Design test cases and test scenario for test software / application using AI Tools to support improvement of end-to-end testing process",
+      "qualifications": [
+        "Bachelor’s degree in Computer Engineering, AI, Computer Science, Data Science, Applied Statistics or related fields",
+        "Strong knowledge of AI development; Build from scratch to AI concept, Machine Learning Concepts, Model Training, Data processing and familiarity with cloud platform",
+        "Experience in projects related to AI is advantage. Such as AI development, AI Automation, RPA, Chat GPT, OpenAI, CoPilot, Develop Dashboard",
+        "Passionate about building AI system, contributing to real-world AI Solution",
+        "Soft skills: Analytical, Critical Thinking, Problem Solving, Decision Making, Customer Centric Oriented, Simplified Design Concept and Excellence Communication",
+        "Excellent command of English is advantage",
+        "Welcome new graduates who are strongly interested in new innovations using AI Tools",
+        "For AI Tester : Experience in software testing using AI tools",
+        "For AI Tester : Welcome new graduates who are strongly interested in Software Testing using AI Tools"
+      ]
+    },
+    "location": {
+      "label": "Asok, Watthana",
+      "lat": 13.74542968,
+      "lng": 100.56248546,
+      "precision": "approximate",
+      "note": "The posting only says Bangkok. This is the company address at Asoke Tower.",
+      "stations": []
+    },
+    "tags": []
+  },
+  {
+    "id": "jobthai-1970219",
+    "sourceUrl": "https://www.jobthai.com/th/job/1970219",
+    "postingStatus": "open",
+    "postedUpdatedAt": "2026-12-15",
+    "checkedAt": "2026-12-20",
+    "title": "Full Stack Developer (Angular, Java, Node.js)",
+    "category": "Full-stack",
+    "company": {
+      "name": "ASCGroup",
+      "description": "Outsourcing group covering people, IT and business services for telecom, petrochemical, automotive and finance clients.",
+      "website": "https://www.ascg.co.th/en/about",
+      "size": {
+        "text": "500+ employees; founded 1998",
+        "origin": "posting",
+        "confidence": "high",
+        "sourceUrl": null
+      }
+    },
+    "salary": {
+      "min": 30000,
+      "max": 40000,
+      "postedText": null,
+      "origin": "posting",
+      "confidence": "high",
+      "basis": "Market reference: THB 50,000-100,000 for Full Stack Developer, 3-5 years (Adecco Thailand Salary Guide 2026).",
+      "sourceUrl": "https://www.adecco.com/-/jssmedia/Project/Adecco/AdeccoTH/adeccothailand_salaryguide2026"
+    },
+    "experience": {
+      "minYears": 3,
+      "maxYears": null,
+      "field": "Front-end, back-end and Java development",
+      "newGraduate": null
+    },
+    "english": null,
+    "summary": "Design and maintain full-stack enterprise applications with Java, Spring Boot, Node.js and Angular.",
+    "qualifications": [
+      "Java, Spring Boot, Spring MVC, Spring Data JPA",
+      "Angular, TypeScript, HTML5 and CSS",
+      "Oracle or PostgreSQL; query optimisation",
+      "50% on site"
+    ],
+    "originalText": {
+      "language": "en",
+      "description": "Responsibilities:\n• Improved the performance of both the front-end and back-end.\n• Design, develop, and maintain full-stack enterprise applications.\n• Develop applications using Java, Spring Boot, Spring MVC,Node.js ,RESTful API,JSON , Maven and Spring Data JPA.\n• Develop unit and integration tests.\n• Implement responsive and reusable UI components.\n• Develop user interfaces using Angular , TypeScript ,JavaScript, HTML5 , CSS.\n• Oracle / PostgreSQL\n• SQL Database design and query optimization",
+      "qualifications": [
+        "At least 3+ years experience in front-end and back-end and java development.",
+        "Have the courage to ask about problems and offer solutions.",
+        "Self-motivating, proactive, team player and high responsibility.",
+        "Able to work 50% on site."
+      ]
+    },
+    "location": {
+      "label": "South Sathon Road, Sathon",
+      "lat": 13.7245269,
+      "lng": 100.5409842,
+      "precision": "approximate",
+      "note": "The posting has no pin. This point is near the address on South Sathon Road.",
+      "stations": []
+    },
+    "tags": [
+      "Online interview"
+    ]
+  },
+  {
+    "id": "jobthai-1928411",
+    "sourceUrl": "https://www.jobthai.com/th/job/1928411",
+    "postingStatus": "open",
+    "postedUpdatedAt": "2026-12-15",
+    "checkedAt": "2026-12-20",
+    "title": "AI Engineer",
+    "category": "AI Engineer",
+    "company": {
+      "name": "ASCGroup",
+      "description": "Outsourcing group covering people, IT and business services for telecom, petrochemical, automotive and finance clients.",
+      "website": "https://www.ascg.co.th/en/about",
+      "size": {
+        "text": "500+ employees; founded 1998",
+        "origin": "posting",
+        "confidence": "high",
+        "sourceUrl": null
+      }
+    },
+    "salary": {
+      "min": 30000,
+      "max": 70000,
+      "postedText": "Based on experience",
+      "origin": "research",
+      "confidence": "medium",
+      "basis": "Adecco Thailand Salary Guide 2026: AI Engineer, 3-5 years",
+      "sourceUrl": "https://www.adecco.com/-/jssmedia/Project/Adecco/AdeccoTH/adeccothailand_salaryguide2026"
+    },
+    "experience": {
+      "minYears": 3,
+      "maxYears": null,
+      "field": "AI engineering, machine learning or a related role",
+      "newGraduate": null
+    },
+    "english": "Not stated, but the role coordinates with overseas partners",
+    "summary": "Build AI models and infrastructure, turn models into APIs, and coordinate installation teams and overseas partners.",
+    "qualifications": [
+      "Bachelor's degree in computing, engineering, mathematics or AI",
+      "Track record of developing AI models",
+      "Data structures, algorithms and software practices",
+      "100% on site"
+    ],
+    "originalText": {
+      "language": "en",
+      "description": "- Create and manage the AI development and production infrastructure.\n- Conduct statistical analysis and interpret the results to guide and optimize the organization’s decision-making process.\n- Build AI models from scratch and help product managers and other stakeholders with analysis and implementation.\n- Transform machine learning models into APIs that can be integrated with other applications.\n- Collaborate across teams to help with AI adoption and best practices.\n- Understand customer requirements and business objectives.\n- Coordinate with overseas partners.\n- Manage installation/implementation teams as well as other related activities.\n- Research and Develop new technology implementation.\n- Provide assistance with technical issues.\n- Revise existing systems and suggest improvements.",
+      "qualifications": [
+        "Bachelor's degree in Computer Science, Engineering, Mathematics, Artificial Intelligence, or a related field.",
+        "3+ years of experience in AI engineering, machine learning, or a related role, with a strong track record of developing AI models.",
+        "Strong knowledge of data structures, algorithms, and software development best practices.",
+        "Excellent communication skills to effectively collaborate with both technical and non-technical teams.",
+        "Commitment to excellence and able to work under pressure.",
+        "Passion for continuous learning and staying up-to-date with the latest AI trends and technologies."
+      ]
+    },
+    "location": {
+      "label": "Chom Phon, Chatuchak",
+      "lat": 13.8103471,
+      "lng": 100.5711329,
+      "precision": "approximate",
+      "note": "The posting only names the subdistrict. This is its centre point.",
+      "stations": []
+    },
+    "tags": []
+  },
+  {
+    "id": "jobthai-1975262",
+    "sourceUrl": "https://www.jobthai.com/th/job/1975262",
+    "postingStatus": "open",
+    "postedUpdatedAt": "2026-12-17",
+    "checkedAt": "2026-12-20",
+    "title": "Software Developer - Backend & Data (AI/ML)",
+    "category": "Backend & Platform",
+    "company": {
+      "name": "Rutnin Eye Hospital",
+      "description": "Thailand's first specialist eye hospital, founded in 1964.",
+      "website": "https://www.rutnin.com/",
+      "size": {
+        "text": "38 ophthalmologists; may be out of date",
+        "origin": "research",
+        "confidence": "low",
+        "sourceUrl": "https://www.whatclinic.com/eye-clinics/thailand/bangkok/rutnin-eye-hospital"
+      }
+    },
+    "salary": {
+      "min": 30000,
+      "max": 60000,
+      "postedText": "Company structure",
+      "origin": "research",
+      "confidence": "medium",
+      "basis": "Adecco Thailand Salary Guide 2026: Back End Developer, 0-3 years",
+      "sourceUrl": "https://www.adecco.com/-/jssmedia/Project/Adecco/AdeccoTH/adeccothailand_salaryguide2026"
+    },
+    "experience": {
+      "minYears": 2,
+      "maxYears": null,
+      "field": "Back-end and API development",
+      "newGraduate": null
+    },
+    "english": null,
+    "summary": "Build back-end services for the hospital information system, integrate medical devices, and run data pipelines for BI and AI.",
+    "qualifications": [
+      "Advanced SQL (MSSQL or PostgreSQL); NoSQL",
+      "C# / .NET and Python",
+      "REST APIs, OAuth2 / JWT, Docker and CI/CD",
+      "Machine learning basics or LLM API experience",
+      "HL7 / FHIR is a plus"
+    ],
+    "originalText": {
+      "language": "th",
+      "description": "•ออกแบบและพัฒนา REST API และ Service ฝั่ง Back-End ของ HIS ให้มีประสิทธิภาพและปลอดภัย\n•ออกแบบและดูแลฐานข้อมูล (SQL / NoSQL): Schema, Index, Stored Procedure และการ Optimize Query\n•พัฒนา Integration กับเครื่องมือแพทย์ ระบบ LIS/PACS และระบบเดิมของโรงพยาบาล ตามมาตรฐาน HL7 / FHIR\n•สร้างและดูแล Data Pipeline / ML Pipeline สำหรับรายงาน BI, Dashboard ผู้บริหาร และการเตรียมข้อมูลให้ AI Model\n•พัฒนา Batch Job, ระบบ Backup ข้อมูลระดับแอปพลิเคชัน และ Monitoring / Logging\n•ดูแลความปลอดภัยข้อมูลผู้ป่วย: การเข้ารหัส, การกำหนดสิทธิ์, Audit Log และการปฏิบัติตาม PDPA\n•เขียน Unit / Integration Test, เข้าร่วม Code Review และจัดทำเอกสาร API (เช่น OpenAPI/Swagger)",
+      "qualifications": [
+        "ปริญญาตรีขึ้นไป สาขาวิศวกรรมซอฟต์แวร์ วิศวกรรมคอมพิวเตอร์ หรือสาขาอื่นที่เกี่ยวข้อง",
+        "ประสบการณ์พัฒนา Back-End / API 2 ปีขึ้นไป",
+        "หากมีประสบการณ์งาน Data Engineering, BI หรือระบบ Healthcare จะได้รับการพิจารณาเป็นพิเศษ",
+        "ชำนาญ SQL (MSSQL / PostgreSQL) ระดับ Advanced และใช้งาน NoSQL (เช่น MongoDB) ได้",
+        "พัฒนาได้ด้วย C# / .NET และ Python",
+        "ออกแบบ REST API, Authentication/Authorization (OAuth2 / JWT) และเข้าใจ Message Queue เบื้องต้น",
+        "ใช้ Git, Docker / Container และเข้าใจ CI/CD",
+        "เข้าใจมาตรฐานข้อมูลสุขภาพ HL7 / FHIR (พิจารณาเป็นพิเศษ)",
+        "พื้นฐาน Machine Learning ด้วย Python (pandas, scikit-learn) หรือประสบการณ์เรียกใช้ LLM API ในระบบจริง",
+        "สร้าง Data Pipeline สำหรับเตรียม–ทำความสะอาดข้อมูลให้ AI Model และงานวิเคราะห์",
+        "เข้าใจแนวคิด RAG / Vector Database และการประเมินคุณภาพผลลัพธ์ของโมเดล",
+        "ใช้ AI-Assisted Coding อย่างมีวิจารณญาณ และเข้าใจความเสี่ยงด้านข้อมูลผู้ป่วย (PDPA) เมื่อทำงานกับ AI",
+        "คิดเชิงระบบ ใส่ใจความถูกต้องของข้อมูล (Data Integrity) เป็นพิเศษ",
+        "ทำงานร่วมกับ SA, Developer และทีม Infrastructure เดิมได้ราบรื่น",
+        "มีวินัยด้านความปลอดภัยข้อมูลและการจัดทำเอกสาร"
+      ]
+    },
+    "location": {
+      "label": "Asok, Watthana",
+      "lat": 13.74634592,
+      "lng": 100.5630573,
+      "precision": "exact",
+      "note": null,
+      "stations": [
+        {
+          "line": "MRT",
+          "name": "Phetchaburi",
+          "meters": 435
+        },
+        {
+          "line": "ARL",
+          "name": "Makkasan",
+          "meters": 858
+        }
+      ]
+    },
+    "tags": []
+  },
+  {
+    "id": "jobthai-1990645",
+    "sourceUrl": "https://www.jobthai.com/th/job/1990645",
+    "postingStatus": "open",
+    "postedUpdatedAt": "2026-12-17",
+    "checkedAt": "2026-12-20",
+    "title": "Junior Full-Stack Developer",
+    "category": "Full-stack",
+    "company": {
+      "name": "M Inter-Corp Logistics",
+      "description": "Bangkok logistics company for air, sea and land freight, customs and warehousing.",
+      "website": "http://www.mintercorp.co.th",
+      "size": {
+        "text": "More than 10 years in business; headcount not found",
+        "origin": "posting",
+        "confidence": "high",
+        "sourceUrl": null
+      }
+    },
+    "salary": {
+      "min": 30000,
+      "max": 60000,
+      "postedText": "Negotiable",
+      "origin": "research",
+      "confidence": "medium",
+      "basis": "Adecco Thailand Salary Guide 2026: Full Stack Developer, 0-3 years",
+      "sourceUrl": "https://www.adecco.com/-/jssmedia/Project/Adecco/AdeccoTH/adeccothailand_salaryguide2026"
+    },
+    "experience": {
+      "minYears": 0,
+      "maxYears": 2,
+      "field": "Full-stack web development; internships and capstone projects count",
+      "newGraduate": null
+    },
+    "english": null,
+    "summary": "Build responsive web interfaces and RESTful APIs, design databases, and integrate third-party services.",
+    "qualifications": [
+      "HTML5, CSS3 (Tailwind preferred), JavaScript or TypeScript",
+      "React, Next.js, Vue or Nuxt",
+      "Node.js or Go; PostgreSQL or MySQL with an ORM",
+      "Git, Docker basics and web security principles"
+    ],
+    "originalText": {
+      "language": "en",
+      "description": "1.Frontend Development: Build responsive, high-performance, and intuitive web interfaces based on UI/UX designs (e.g., Figma).\n2.Backend & API Development: Develop RESTful APIs, implement business logic, and integrate core backend services.\n3.Database Management: Write optimized queries and work with relational and non-relational database models.\n4.System Integration: Connect third-party services and external APIs (such as payment gateways, authentication providers, and cloud resources).\n5.Code Quality & Testing: Write clean, maintainable, and readable code; implement unit tests and integration tests for critical flows.\n6.Collaboration: Participate in Agile/Scrum ceremonies, sprint planning, daily standups, and retrospective meetings.\n7.Troubleshooting: Diagnose bugs, perform root cause analyses, and implement reliable fixes across development and staging environments.",
+      "qualifications": [
+        "Bachelor’s degree in Computer Science, Computer Engineering, Information Technology, or a related field.",
+        "0–2 years of hands-on experience in full-stack web development (including internships and capstone projects).",
+        "Core Web Technologies: Solid foundation in HTML5, modern CSS3 (Tailwind CSS preferred), and Modern JavaScript (ES6+) or TypeScript.",
+        "Frontend Frameworks: Familiarity with at least one modern library or framework (e.g., React.js, Next.js, Vue.js, or Nuxt.js).",
+        "Backend Development: Exposure to backend frameworks such as Node.js (Express / NestJS), Go.",
+        "Databases & ORM: Practical understanding of relational databases (PostgreSQL / MySQL) and ORM tools (e.g., Prisma, TypeORM). Experience with NoSQL/Caching (MongoDB, Redis) is a plus.",
+        "ersion Control: Proficiency with Git commands and collaborative workflows (branching, commits, pull requests, code reviews).",
+        "API Standards: Good understanding of HTTP protocols, RESTful principles, JSON structures, and API testing tools like Postman.",
+        "Basic knowledge of containerization using Docker.",
+        "Fundamental understanding of web security principles (JWT, Session management, CORS, CSRF).",
+        ".Experience with automated testing frameworks (Jest, Playwright, Cypress).",
+        "Familiarity with Cloud platforms (AWS, GCP) or CI/CD pipelines.",
+        "Strong willingness to learn, adapt to new stacks, and incorporate technical feedback.",
+        "Clear communication and collaborative mindset within cross-functional teams.",
+        "Logical and analytical approach to technical problem-solving."
+      ]
+    },
+    "location": {
+      "label": "Rama 3, Yan Nawa",
+      "lat": 13.67378505,
+      "lng": 100.54285012,
+      "precision": "exact",
+      "note": null,
+      "stations": [
+        {
+          "line": "BRT",
+          "name": "Wat Dan",
+          "meters": 115
+        }
+      ]
+    },
+    "tags": []
+  },
+  {
+    "id": "jobthai-1809374",
+    "sourceUrl": "https://www.jobthai.com/th/job/1809374",
+    "postingStatus": "open",
+    "postedUpdatedAt": "2026-12-16",
+    "checkedAt": "2026-12-20",
+    "title": "Software Engineer - Platform - SnapLogic",
+    "category": "Backend & Platform",
+    "company": {
+      "name": "Jump AI (SnapLogic Thailand)",
+      "description": "Data engineering and AI company founded in 2017; partner of the integration platform SnapLogic.",
+      "website": null,
+      "size": {
+        "text": "SnapLogic globally: about 300 employees. Jump AI not found",
+        "origin": "research",
+        "confidence": "low",
+        "sourceUrl": "https://www.gofractional.com/companies/snaplogic"
+      }
+    },
+    "salary": {
+      "min": 40000,
+      "max": 60000,
+      "postedText": null,
+      "origin": "posting",
+      "confidence": "high",
+      "basis": "Matches the market reference: THB 40,000-60,000 for Software Engineer, 0-3 years (Adecco Thailand Salary Guide 2026).",
+      "sourceUrl": "https://www.adecco.com/-/jssmedia/Project/Adecco/AdeccoTH/adeccothailand_salaryguide2026"
+    },
+    "experience": {
+      "minYears": null,
+      "maxYears": null,
+      "field": "Monitoring and enterprise production systems listed; years not stated",
+      "newGraduate": null
+    },
+    "english": null,
+    "summary": "Maintain and improve the reliability, scalability and performance of a global integration platform, and resolve production issues.",
+    "qualifications": [
+      "Bachelor's degree in Computer Engineering or related field",
+      "Python required; Java is an advantage",
+      "Performance, scalability and reliability fundamentals",
+      "Monitoring, logging and observability tools"
+    ],
+    "originalText": {
+      "language": "en",
+      "description": "About SnapLogic:\nSnapLogic powers the agentic enterprise. The company's Agentic Integration and Applied AI Platform serves as the AI operational layer for the enterprise, securely connecting applications, data, APIs and AI agents across cloud, on-premise and hybrid environments. With trusted orchestration, governance and enterprise-grade control, SnapLogic helps organizations accelerate business value and scale AI with confidence. Unlike legacy tools, SnapLogic is built for the AI era and trusted by global enterprises, including AstraZeneca, Adobe, Verizon, and Sony, to modernize operations and power the next generation of enterprise AI.\nThe Role:\nWe are seeking a highly motivated and dedicated Software Developer (Platform) to join our Engineering team. Your primary focus will be on maintaining and significantly enhancing the reliability, scalability, and performance of our core platform. Our system is critical, processing over 1 trillion documents monthly for more than 1,000 global enterprises. Your direct contributions will be crucial to ensuring platform robustness and a seamless experience for our users at this massive scale. This role involves hands-on system monitoring, deep-dive investigations into production issues, defect resolution, and implementing key optimizations to boost overall platform stability and high availability.\nWhat You'll Do:\n- Implement product features.\n- Proactively monitor and analyze platform performance, availability, and critical metrics using advanced observability tools to detect anomalies and prevent service incidents.\n- Rapidly diagnose and troubleshoot complex production issues, and conduct thorough root cause analysis.\n- Address and resolve bugs and system defects promptly.\n- Design and implement system optimizations and reliability enhancements to guarantee a scalable, stable, and highly performant platform.\n- Collaborate with engineers, DevOps, and product teams.\nJava\nPython\nSoftware Development\nMongoDB\nAWS\nClickHouse\nOpenSearch\nKafka",
+      "qualifications": [
+        "Bachelor’s Degree in Computer Engineering or related fields",
+        "Proficiency in Python is required. Experience with Java is an advantage.",
+        "Software Development",
+        "Strong troubleshooting skills with a sense of end-to-end ownership - from issue detection through resolution and implementation of preventative measures.",
+        "Understanding of fundamental system performance, scalability, and reliability engineering principles.",
+        "Understanding of fundamental system performance, scalability, and reliability engineering principles.",
+        "Eagerness and capacity to quickly learn and adopt new technologies.",
+        "Strong self-management skills and a high sense of responsibility.",
+        "Strong attention to detail",
+        "Experience with system monitoring, logging, and observability tools.",
+        "Experience with enterprise-grade production systems."
+      ]
+    },
+    "location": {
+      "label": "Rama 4, Bang Rak",
+      "lat": 13.73266583,
+      "lng": 100.52345463,
+      "precision": "exact",
+      "note": null,
+      "stations": [
+        {
+          "line": "MRT",
+          "name": "Sam Yan",
+          "meters": 883
+        }
+      ]
+    },
+    "tags": [
+      "Hybrid work"
+    ]
+  },
+  {
+    "id": "jobthai-1975121",
+    "sourceUrl": "https://www.jobthai.com/th/job/1975121",
+    "postingStatus": "open",
+    "postedUpdatedAt": "2026-12-14",
+    "checkedAt": "2026-12-20",
+    "title": "Responsible AI Engineer",
+    "category": "AI Governance",
+    "company": {
+      "name": "ETDA",
+      "description": "Government agency for electronic transactions and digital governance, founded in 2011.",
+      "website": "https://www.etda.or.th/",
+      "size": {
+        "text": "Government agency; headcount not found",
+        "origin": "posting",
+        "confidence": "high",
+        "sourceUrl": null
+      }
+    },
+    "salary": {
+      "min": 30000,
+      "max": 70000,
+      "postedText": "Based on experience",
+      "origin": "research",
+      "confidence": "low",
+      "basis": "Adecco Thailand Salary Guide 2026: AI Engineer, 3-5 years. Public agency pay may differ",
+      "sourceUrl": "https://www.adecco.com/-/jssmedia/Project/Adecco/AdeccoTH/adeccothailand_salaryguide2026"
+    },
+    "experience": {
+      "minYears": 2,
+      "maxYears": 5,
+      "field": "Work related to the role",
+      "newGraduate": null
+    },
+    "english": null,
+    "summary": "Test AI systems for bias, fairness, explainability and privacy, prepare LLM test datasets, and help write AI policy.",
+    "qualifications": [
+      "Bachelor's degree in data science, statistics, IT or engineering",
+      "Good Python and SQL",
+      "Big data, relational or NoSQL databases"
+    ],
+    "originalText": {
+      "language": "th",
+      "description": "- ทดสอบคุณสมบัติ Responsible AI ในมิติต่างๆ เช่น Bias, Fairness, Explainability, Privacy เป็นต้น\n- จัดทำ Dataset สำหรับทดสอบ Large Language Model (LLM)\n- วิเคราะห์ความเสี่ยงของระบบ AI พร้อมทั้งให้ข้อเสนอแนะในการแก้ไขความเสี่ยง\n- ร่วมพัฒนานโยบาย (Policy) และแนวปฏิบัติ (Guideline) ในการการพัฒนาระบบ AI ให้เป็นไปตามแนวทาง Responsible AI\n- ติดตามข่าวสารและสถานการณ์เกี่ยวกับเทคโนโลยี AI จริยธรรมปัญญาประดิษฐ์ และประเด็นอื่นๆ ที่เกี่ยวข้อง\n- สนับสนุนและปฏิบัติงานอื่นใดตามที่ได้รับมอบหมาย",
+      "qualifications": [
+        "มีวุฒิการศึกษาไม่ต่ำกว่าปริญญาตรีหรือคุณวุฒิอย่างอื่นที่เทียบเท่าได้ในระดับเดียวกัน ในสาขาวิชาวิทยาการข้อมูล คณิตศาสตร์และสถิติ เทคโนโลยีสารสนเทศ วิศวกรรมการศาสตร์ หรือสาขาวิชาที่เกี่ยวข้องกับหน้าที่ความรับผิดชอบ",
+        "มีประสบการณ์การทำงานที่เกี่ยวข้องกับหน้าที่และความรับผิดชอบ 2-5 ปี",
+        "สามารถเขียนโปรแกรมภาษา Python และ SQL ได้ในระดับดี",
+        "มีประสบการณ์ด้านการจัดการข้อมูล Big Data หรือ Relational SQL หรือ NoSQL Database",
+        "มีบุคลิกภาพและทัศนคติในการทำงานที่ดี ทำงานเป็นทีม มีความอดทน กระตือรือร้นในการทำงาน มีความรับผิดชอบสูง"
+      ]
+    },
+    "location": {
+      "label": "Government Complex, Lak Si",
+      "lat": 13.88234175,
+      "lng": 100.56460456,
+      "precision": "exact",
+      "note": null,
+      "stations": []
+    },
+    "tags": [
+      "Contract until September 2027"
+    ]
+  },
+  {
+    "id": "jobthai-1974717",
+    "sourceUrl": "https://www.jobthai.com/th/job/1974717",
+    "postingStatus": "open",
+    "postedUpdatedAt": "2026-12-14",
+    "checkedAt": "2026-12-20",
+    "title": "Machine Learning Engineer",
+    "category": "ML & Data",
+    "company": {
+      "name": "OxygenAI",
+      "description": "Builds AI solutions with computer vision, deep learning and data science for transportation, media and finance clients.",
+      "website": "https://www.oxygenai.com/",
+      "size": {
+        "text": "1-10 employees; founded 2017",
+        "origin": "research",
+        "confidence": "low",
+        "sourceUrl": "https://sgpgrid.com/company/oxygenai-ID0000"
+      }
+    },
+    "salary": {
+      "min": 40000,
+      "max": 80000,
+      "postedText": "Negotiable",
+      "origin": "research",
+      "confidence": "medium",
+      "basis": "Adecco Thailand Salary Guide 2026: Data Scientist / Data Engineer, 0-3 years (closest role)",
+      "sourceUrl": "https://www.adecco.com/-/jssmedia/Project/Adecco/AdeccoTH/adeccothailand_salaryguide2026"
+    },
+    "experience": {
+      "minYears": 0,
+      "maxYears": 4,
+      "field": "Machine learning engineering or similar; fresh graduates welcome",
+      "newGraduate": true
+    },
+    "english": null,
+    "summary": "Turn business needs into machine learning problems, design experiments, and build datasets, models and reliable ML software.",
+    "qualifications": [
+      "Degree in an analytical field such as maths, statistics, computing or engineering",
+      "Clean and concise Python",
+      "Interest in solving challenging problems in a start-up"
+    ],
+    "originalText": {
+      "language": "en",
+      "description": "• Translate business needs into clear machine learning and research problems with measurable success criteria.\n• Design experiments, benchmarks, and evaluation methods to test key assumptions and technical risks.\n• Build and improve datasets, machine learning models, and analytical pipelines. Evaluate results, analyze failure cases, and identify the main technical bottlenecks using evidence.\n• Drive research from hypothesis and experimentation to evidence-based conclusions, recommendations, and next actions.\n• Build reliable, scalable, maintainable, and testable software and ML solutions.\n• Deliver agreed research milestones on time and communicate risks or blockers early.\n• Collaborate with engineering, product, business, and research teams while keeping up with relevant technologies and industry practices.",
+      "qualifications": [
+        "0 - 4 years’ experience as a Machine Learning Engineer or similar roles, fresh graduates are also welcomed",
+        "Ability to write clean and concise code in Python",
+        "B.Sc., M.Sc. or PhD from an analytical background such as maths, statistics, economics, physics, computer science, informatics or engineering",
+        "Self-driven, excited to learn new technologies and interested in solving challenging problem",
+        "Love working in a fast-paced and dynamic start-up environment",
+        "A passion for doing impactful work"
+      ]
+    },
+    "location": {
+      "label": "Chit Lom, Pathum Wan",
+      "lat": 13.7444044,
+      "lng": 100.54418398,
+      "precision": "exact",
+      "note": null,
+      "stations": [
+        {
+          "line": "BTS",
+          "name": "Chit Lom",
+          "meters": 243
+        },
+        {
+          "line": "BTS",
+          "name": "Phloen Chit",
+          "meters": 666
+        }
+      ]
+    },
+    "tags": []
+  },
+  {
+    "id": "jobthai-1808494",
+    "sourceUrl": "https://www.jobthai.com/th/job/1808494",
+    "postingStatus": "open",
+    "postedUpdatedAt": "2026-12-14",
+    "checkedAt": "2026-12-20",
+    "title": "Software Developer (Web/Mobile/Back-End/Full Stack)",
+    "category": "Full-stack",
+    "company": {
+      "name": "Playtorium Solutions",
+      "description": "Software development, testing and data company; filed for an IPO on LiVEx.",
+      "website": "https://playtorium.co.th/",
+      "size": {
+        "text": "THB 104.4M revenue (2025)",
+        "origin": "research",
+        "confidence": "high",
+        "sourceUrl": "https://www.kaohoon.com/news/872822"
+      }
+    },
+    "salary": {
+      "min": 30000,
+      "max": 60000,
+      "postedText": "Negotiable",
+      "origin": "research",
+      "confidence": "medium",
+      "basis": "Adecco Thailand Salary Guide 2026: Full Stack Developer, 0-3 years",
+      "sourceUrl": "https://www.adecco.com/-/jssmedia/Project/Adecco/AdeccoTH/adeccothailand_salaryguide2026"
+    },
+    "experience": {
+      "minYears": 1,
+      "maxYears": 3,
+      "field": "Software development at junior level; senior level needs 3+ years",
+      "newGraduate": null
+    },
+    "english": "Good Thai and English communication; TOEIC allowance offered",
+    "summary": "Develop web, mobile or back-end software for enterprise customers, with unit testing and refactoring.",
+    "qualifications": [
+      "Bachelor's degree in Computer Science, Computer Engineering or related field",
+      "Web: Next.js, React, Vue or Angular; mobile: Flutter, Swift or Kotlin",
+      "Back-end: NestJS, .NET Core, Go, Java, Python or PHP",
+      "PostgreSQL, MySQL, MongoDB, MS SQL or Oracle"
+    ],
+    "originalText": {
+      "language": "en",
+      "description": "Job Descriptions:\n-Develop high-quality software by producing clean, efficient code to address customer business requirements\n-Ensure functionality, security and performance of software system\n-Perform unit testing\n-Debug and refactor code\n-Collaborate with internal and external teams to fix and improve software",
+      "qualifications": [
+        "Bachelor’s degree in Computer Science, Computer Engineering or related field",
+        "Experienced in software development language such as Web: NextJS, React, Vue.js, Angular Mobile: Flutter, Swift, Kotlin Back-End: NestJS, .NET Core, Go, Java Spring Boost ,Python, PHP Database: PostgreSQL, MySQL, MongoDB, MS SQL, Oracle",
+        "1-3 years' experience in software development for Junior level",
+        "3+ years' experience in software development for Senior level",
+        "A technical mindset with great attention to detail",
+        "Sense of ownership,Service mind and Professional",
+        "Good Thai and English communication skills"
+      ]
+    },
+    "location": {
+      "label": "Sanam Pao, Phaya Thai",
+      "lat": 13.7728578,
+      "lng": 100.54178187,
+      "precision": "exact",
+      "note": null,
+      "stations": [
+        {
+          "line": "BTS",
+          "name": "Sanam Pao",
+          "meters": 199
+        },
+        {
+          "line": "BTS",
+          "name": "Ari",
+          "meters": 913
+        }
+      ]
+    },
+    "tags": [
+      "Hybrid work"
+    ]
+  },
+  {
+    "id": "jobthai-1673692",
+    "sourceUrl": "https://www.jobthai.com/th/job/1673692",
+    "postingStatus": "open",
+    "postedUpdatedAt": "2026-12-12",
+    "checkedAt": "2026-12-20",
+    "title": "Software Developer (AI-Ready Edition)",
+    "category": "Full-stack",
+    "company": {
+      "name": "EMWORK Group",
+      "description": "Software company serving government, education, state enterprises and private clients; ISO/IEC 29110 certified.",
+      "website": "http://www.emworkgroup.com",
+      "size": {
+        "text": null,
+        "origin": "research",
+        "confidence": null,
+        "sourceUrl": null
+      }
+    },
+    "salary": {
+      "min": 30000,
+      "max": 50000,
+      "postedText": "Based on experience",
+      "origin": "research",
+      "confidence": "medium",
+      "basis": "Adecco Thailand Salary Guide 2026: Programmer, 0-3 years",
+      "sourceUrl": "https://www.adecco.com/-/jssmedia/Project/Adecco/AdeccoTH/adeccothailand_salaryguide2026"
+    },
+    "experience": {
+      "minYears": null,
+      "maxYears": null,
+      "field": "Any field of study accepted; years not stated",
+      "newGraduate": null
+    },
+    "english": null,
+    "summary": "Analyse, design and develop information systems, integrating LLM services and AI-assisted development under software quality standards.",
+    "qualifications": [
+      "One stack: PHP (Zend, Laravel), Angular + Node.js, or React + Next.js",
+      "MySQL or MS SQL; server setup",
+      "Able to review and validate AI-generated code",
+      "RAG, AI agents and AI security are a plus"
+    ],
+    "originalText": {
+      "language": "th",
+      "description": "1. ศึกษา วิเคราะห์ ออกแบบ และพัฒนาระบบสารสนเทศ (Information System) รวมถึงระบบเทคโนโลยีดิจิทัล/คอมพิวเตอร์ที่เกี่ยวข้อง\n2. ปฏิบัติงานตามกระบวนการและควบคุมคุณภาพของงานให้ได้มาตรฐานวิศวกรรมซอฟต์แวร์ (Software Engineering) การบริหารงาน/โครงการ (Software Development Lifeหน้าที่ความรับผิดชอบ\nศึกษา วิเคราะห์ ออกแบบ และพัฒนาระบบสารสนเทศ โดยบูรณาการ AI-Assisted Development เข้าสู่กระบวนการพัฒนาตั้งแต่ต้น\nปฏิบัติงานตามมาตรฐานวิศวกรรมซอฟต์แวร์ (SDLC, CMMi, ISO29110, ISO27001) รวมถึงมาตรฐานด้าน AI Code Quality, AI Security และ Responsible AI\nจัดทำเอกสาร (Specification / Document) ที่เกี่ยวข้องกับระบบที่มีองค์ประกอบของ AI เช่น AI Integration Specification, Prompt Specification และ AI Risk Checklist\nพัฒนาและผนวกรวม (Integrate) ระบบ AI / LLM เข้ากับ Application ผ่าน API หรือ SDK เช่น OpenAI, Anthropic, Google Gemini รวมถึงออกแบบ Prompt และ Workflow\nใช้ AI Coding Assistant (เช่น GitHub Copilot, Cursor, Claude Code) อย่างมีวิจารณญาณในการเขียนโค้ด ทบทวน ทดสอบ และ Debug\nพัฒนาและถ่ายทอดองค์ความรู้ด้าน AI-Augmented Development\nปฏิบัติหน้าที่อื่น ๆ ตามที่ได้รับมอบหมาย Cycle) มาตรฐานสากล (International Standard)  เช่น  CMMi, ISO29110, ISO27001 เป็นต้น  และมาตรฐานอื่น ๆ ที่เกี่ยวข้องของบริษัท ฯ\n3. จัดทำเอกสาร (Specification/Document) ในการปฏิบัติงานทางวิศวกรรมซอฟต์แวร์ การบริหารงาน/โครงการ และมาตรฐานอื่น ๆ ที่เกี่ยวข้องของบริษัท ฯ\n4. พัฒนาและถ่ายทอดองค์ความรู้ เทคโนโลยี และประสบการณ์ รวมถึงให้ความร่วมมืออย่างเต็มความสามารถในการสร้างระบบนิเวศ (Eco-System) เพื่อยกระดับศักยภาพทรัพยากรบุคคล และสมรรถนะทางการแข่งขันของบริษัท ฯ ในอุตสาหกรรมให้ดียิ่งขึ้น\n5. ปฏิบัติหน้าที่อื่น ๆ ตามที่ได้รับมอบหมาย",
+      "qualifications": [
+        "มีทัศนคติเชิงรุกในการเรียนรู้และนำ AI มาใช้เพิ่มประสิทธิภาพการพัฒนาซอฟต์แวร์อย่างต่อเนื่อง",
+        "ไม่จำกัดสาขาวิชา เกรด และวุฒิการศึกษา หากอยู่ในสาย IT / Computer Science / Engineer จะได้รับการพิจารณาเป็นลำดับแรก",
+        "มั่นใจว่าสามารถทำงานด้าน Business Process, Data Processing และ UI/UX ได้ผลงานระดับ \"ดีมาก\"",
+        "มีความสามารถในการพัฒนาซอฟต์แวร์ด้วย Tech Stack อย่างน้อยหนึ่งกลุ่ม: 1) PHP (Zend, Laravel) 2) Angular + Node.js/Nest.js 3) React + Node.js/Next.js",
+        "มีความรู้การจัดการฐานข้อมูล (MySQL, MS SQL) และการตั้งค่า Server",
+        "คุ้นเคยกับการใช้ AI Coding Assistant ในการพัฒนาซอฟต์แวร์จริง และสามารถ Review, Validate โค้ดที่ AI สร้างขึ้นได้ (คุณสมบัติพื้นฐาน)",
+        "พิจารณาเป็นพิเศษ: มีความรู้การเชื่อมต่อ LLM API การออกแบบ Prompt และจัดการ Context Window",
+        "พิจารณาเป็นพิเศษ: มีความรู้ด้าน AI Application Architecture เช่น RAG, AI Agent, Function Calling, Vector Database",
+        "พิจารณาเป็นพิเศษ: มีความรู้ด้านวิศวกรรมซอฟต์แวร์ มาตรฐานคุณภาพ (CMMi, ISO27001) และ Microservices",
+        "พิจารณาเป็นพิเศษ: มีความรู้ด้าน AI Security เช่น Prompt Injection Defense, Output Sanitization",
+        "หากมีผลงานการพัฒนา Application ที่มีองค์ประกอบ AI/LLM ระดับ \"ดีมาก\" บริษัทจะพิจารณาผลตอบแทนเพิ่มเติม",
+        "กรณีขาดคุณสมบัติบางข้อ ผู้สมัครสามารถเสนอทางเลือกใหม่ให้พิจารณาได้"
+      ]
+    },
+    "location": {
+      "label": "Soi Phum Urai, Huai Khwang",
+      "lat": 13.7909573,
+      "lng": 100.5839474,
+      "precision": "approximate",
+      "note": "The posting has no pin. This is the street, not the building.",
+      "stations": []
+    },
+    "tags": [
+      "Hybrid work",
+      "Online interview"
+    ]
+  }
+]

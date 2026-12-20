@@ -1,0 +1,29 @@
+Station logos
+
+The logos identify the rail system that owns each station. They are trademarks of their owners.
+JobPin is not affiliated with these organisations.
+Each logo was placed on a round white background. The railway emblem is shown without its name.
+
+BTS (bts-*.svg)
+  BTS Skytrain. Public domain (text and simple shapes), trademarked.
+  https://commons.wikimedia.org/wiki/File:BTS-Logo_Light_Green.svg
+  https://commons.wikimedia.org/wiki/File:BTS-Logo_Dark_Green.svg
+  https://commons.wikimedia.org/wiki/File:BTS-Logo_Gold.svg
+
+MRT (mrt-*.svg)
+  Paul_012, Nevetsjc and Vulphere. Public domain, trademarked.
+  https://commons.wikimedia.org/wiki/File:MRT_(Bangkok)_logo.svg
+  https://commons.wikimedia.org/wiki/File:MRT_(Bangkok)_Purple_logo.svg
+  https://commons.wikimedia.org/wiki/File:MRT_(Bangkok)_Yellow_logo.svg
+  https://commons.wikimedia.org/wiki/File:MRT_(Bangkok)_Pink_Logo.svg
+
+State Railway of Thailand (srt-*.svg)
+  Oum13928, adapted from Sodacan. Public domain, official insignia.
+  https://commons.wikimedia.org/wiki/File:State_Railway_of_Thailand_Seal_with_name.svg
+
+Airport Rail Link (arl.svg)
+  Airport Rail Link (Bangkok). CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0
+  The adapted file arl.svg is shared under the same licence.
+  https://commons.wikimedia.org/wiki/File:ARLbangkok.svg
+
+Routes and stations: OpenStreetMap contributors, ODbL, https://www.openstreetmap.org/copyright
