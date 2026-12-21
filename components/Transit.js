@@ -5,6 +5,7 @@ import { TrainFront } from 'lucide-react';
 import lines from '@/data/transit.json';
 import { isMapped } from '@/lib/geo';
 import { nearestStation, parseTransitPrefs, visibleLines } from '@/lib/transit';
+import { Tooltip } from './Tooltip';
 
 const KEY = 'jobpin:transit';
 export const transitIds = lines.map(({ id }) => id);
@@ -45,7 +46,7 @@ export function TransitControl({ prefs, change }) {
 
   return (
     <div ref={root} className="relative">
-      <button ref={button} type="button" aria-label="Transit lines" aria-expanded={open} onClick={() => setOpen(!open)} className={`btn btn-icon ${prefs.on ? '' : '!text-muted'} ${open ? 'bg-hover' : ''}`}><TrainFront size={18} aria-hidden /></button>
+      <Tooltip label="Transit lines" side="left"><button ref={button} type="button" aria-label="Transit lines" aria-expanded={open} onClick={() => setOpen(!open)} className={`btn btn-icon ${prefs.on ? '' : '!text-muted'} ${open ? 'bg-hover' : ''}`}><TrainFront size={18} aria-hidden /></button></Tooltip>
       {open && (
         <div role="group" aria-label="Transit lines" className="panel panel-read absolute top-0 right-full mr-3 w-64 text-sm text-text lg:top-auto lg:bottom-0">
           <div className="max-h-[calc(100dvh-var(--nav-height)-96px)] overflow-y-auto p-2 lg:max-h-[calc(100dvh-196px)]">

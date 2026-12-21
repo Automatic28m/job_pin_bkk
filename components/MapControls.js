@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Expand, Minus, Plus } from 'lucide-react';
 import { angleAround, directionName, normalizeBearing, snapToNorth } from '@/lib/camera';
 import { MAP } from '@/lib/config';
+import { Tooltip } from './Tooltip';
 
 const readCamera = (map) => ({ bearing: map.getBearing(), pitch: map.getPitch() });
 
@@ -52,15 +53,17 @@ function Compass({ map, bearing }) {
   };
 
   return (
-    <button type="button" aria-label={`Face north. The map faces ${directionName(bearing)}.`} title="Drag to turn, click to face north" onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onClick={click} className="btn btn-icon relative touch-none">
-      <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden className="absolute inset-0" style={{ transform: `rotate(${-bearing}deg)` }}>
-        {Array.from({ length: 24 }, (_, index) => index * 15).filter((angle) => angle !== 0).map((angle) => (
-          <line key={angle} x1="22" x2="22" y1="5" y2={angle % 90 === 0 ? 10 : 8} transform={`rotate(${angle} 22 22)`} stroke="currentColor" strokeWidth={angle % 90 === 0 ? 1.75 : 1} strokeLinecap="round" opacity={angle % 90 === 0 ? 0.9 : 0.45} />
-        ))}
-        <path d="M22 3.500 25.200 10.500H18.800Z" fill="var(--north)" />
-      </svg>
-      <span aria-hidden className="relative text-sm font-semibold">N</span>
-    </button>
+    <Tooltip label="Drag to turn, click to face north" side="top">
+      <button type="button" aria-label={`Face north. The map faces ${directionName(bearing)}.`} onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onClick={click} className="btn btn-icon relative touch-none">
+        <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden className="absolute inset-0" style={{ transform: `rotate(${-bearing}deg)` }}>
+          {Array.from({ length: 24 }, (_, index) => index * 15).filter((angle) => angle !== 0).map((angle) => (
+            <line key={angle} x1="22" x2="22" y1="5" y2={angle % 90 === 0 ? 10 : 8} transform={`rotate(${angle} 22 22)`} stroke="currentColor" strokeWidth={angle % 90 === 0 ? 1.75 : 1} strokeLinecap="round" opacity={angle % 90 === 0 ? 0.9 : 0.45} />
+          ))}
+          <path d="M22 3.500 25.200 10.500H18.800Z" fill="var(--north)" />
+        </svg>
+        <span aria-hidden className="relative text-sm font-semibold">N</span>
+      </button>
+    </Tooltip>
   );
 }
 
@@ -97,16 +100,16 @@ export function MapControls({ map, children, style }) {
   return (
     <div className="map-controls" style={style}>
       <div className="panel map-controls-layers flex flex-col !rounded-full">
-        <button type="button" aria-label={`Show all of ${MAP.city.name}`} title="Reset view" onClick={reset} className="btn btn-icon"><Expand size={18} aria-hidden /></button>
+        <Tooltip label={`Show all of ${MAP.city.name}`} side="left"><button type="button" aria-label={`Show all of ${MAP.city.name}`} onClick={reset} className="btn btn-icon"><Expand size={18} aria-hidden /></button></Tooltip>
         {children}
       </div>
       <div className="panel map-controls-zoom flex flex-col !rounded-full">
-        <button type="button" aria-label="Zoom in" onClick={() => map.zoomIn()} className="btn btn-icon"><Plus size={18} aria-hidden /></button>
-        <button type="button" aria-label="Zoom out" onClick={() => map.zoomOut()} className="btn btn-icon"><Minus size={18} aria-hidden /></button>
+        <Tooltip label="Zoom in" side="left"><button type="button" aria-label="Zoom in" onClick={() => map.zoomIn()} className="btn btn-icon"><Plus size={18} aria-hidden /></button></Tooltip>
+        <Tooltip label="Zoom out" side="left"><button type="button" aria-label="Zoom out" onClick={() => map.zoomOut()} className="btn btn-icon"><Minus size={18} aria-hidden /></button></Tooltip>
       </div>
       <div className="map-controls-view">
         <div className="panel map-controls-tilt flex items-center !rounded-full">
-          <button type="button" aria-label={tilted ? 'Switch to 2D' : 'Switch to 3D'} onClick={toggleTilt} className="btn btn-icon font-semibold">{tilted ? '2D' : '3D'}</button>
+          <Tooltip label={tilted ? 'Switch to 2D' : 'Switch to 3D'} side="top"><button type="button" aria-label={tilted ? 'Switch to 2D' : 'Switch to 3D'} onClick={toggleTilt} className="btn btn-icon font-semibold">{tilted ? '2D' : '3D'}</button></Tooltip>
           {tilted && (
             <input
               type="range" min={MAP.tilt.min} max={MAP.tilt.max} step="1" value={Math.round(pitch)} aria-label="Tilt" aria-valuetext={`${Math.round(pitch)} degrees`}
