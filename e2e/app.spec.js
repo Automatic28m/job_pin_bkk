@@ -226,6 +226,19 @@ test.describe('desktop', () => {
     await expect(page.getByRole('article')).toHaveCount(0);
   });
 
+  test('labels posting age and hides expired postings', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2027-02-15T10:00:00+07:00'));
+    await page.goto('/jobs/');
+    await expect(page.locator('li.card').getByText('Likely expired')).toHaveCount(8);
+    await page.getByRole('button', { name: 'More filters' }).click();
+    await page.getByLabel('Posting age').selectOption('current');
+    await expect(page.locator('li.card')).toHaveCount(6);
+    await page.goto('/?job=jobthai-1974759');
+    const detail = page.getByRole('article');
+    await expect(detail.getByText('Updated 18 Dec 2026 (59 days ago)')).toBeVisible();
+    await expect(detail.getByText('Aging', { exact: true })).toBeVisible();
+  });
+
   test('filters, shows an empty state and clears it', async ({ page }) => {
     await page.goto('/jobs/');
     await page.getByRole('button', { name: /^Open/ }).click();

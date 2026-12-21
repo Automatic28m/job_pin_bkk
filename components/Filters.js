@@ -3,18 +3,24 @@
 import { useMemo, useState } from 'react';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import jobs from '@/data/jobs.json';
-import { FITS, FIT_LABELS, STATUSES, STATUS_LABELS } from '@/lib/config';
+import { FITS, FIT_LABELS, FRESHNESS, FRESHNESS_LABELS, STATUSES, STATUS_LABELS } from '@/lib/config';
 import { filterJobs, getFit } from '@/lib/jobs';
 import { useTracking } from './TrackingProvider';
+import { useToday } from './useToday';
 
 export const listedJobs = jobs.filter((job) => job.postingStatus !== 'removed');
 const categories = [...new Set(listedJobs.map((job) => job.category))].sort();
-const DEFAULTS = { query: '', fit: 'all', category: 'all', status: 'all', sort: 'default' };
+const DEFAULTS = { query: '', fit: 'all', category: 'all', status: 'all', freshness: 'all', sort: 'default' };
+const FRESHNESS_OPTIONS = [
+  ['all', 'Any age'], ['current', 'Hide expired'],
+  ...[...FRESHNESS.job.map(([level]) => level), 'likely_expired', 'closed'].map((level) => [level, FRESHNESS_LABELS[level]]),
+];
 
 export function useJobFilters() {
   const { applications, home } = useTracking();
+  const today = useToday();
   const [filters, setFilters] = useState(DEFAULTS);
-  const visible = useMemo(() => filterJobs(listedJobs, { ...filters, applications, home }), [filters, applications, home]);
+  const visible = useMemo(() => filterJobs(listedJobs, { ...filters, applications, home, today }), [filters, applications, home, today]);
   return {
     filters,
     visible,
@@ -38,7 +44,7 @@ function Select({ label, value, onChange, options }) {
 export function Filters({ controls }) {
   const { filters, set, reset, hasHome } = controls;
   const [open, setOpen] = useState(false);
-  const extra = ['category', 'status', 'sort'].filter((key) => filters[key] !== DEFAULTS[key]).length;
+  const extra = ['category', 'status', 'freshness', 'sort'].filter((key) => filters[key] !== DEFAULTS[key]).length;
 
   return (
     <div className="space-y-3">
@@ -79,7 +85,8 @@ export function Filters({ controls }) {
         <div className="grid grid-cols-2 gap-3">
           <Select label="Category" value={filters.category} onChange={(category) => set({ category })} options={[['all', 'All categories'], ...categories.map((name) => [name, name])]} />
           <Select label="Status" value={filters.status} onChange={(status) => set({ status })} options={[['all', 'All statuses'], ...STATUSES.map((key) => [key, STATUS_LABELS[key]])]} />
-          <Select label="Sort by" value={filters.sort} onChange={(sort) => set({ sort })} options={[['default', 'List order'], ['salary', 'Highest salary'], ['title', 'Title A–Z'], ...(hasHome ? [['distance', 'Nearest home']] : [])]} />
+          <Select label="Posting age" value={filters.freshness} onChange={(freshness) => set({ freshness })} options={FRESHNESS_OPTIONS} />
+          <Select label="Sort by" value={filters.sort} onChange={(sort) => set({ sort })} options={[['default', 'List order'], ['newest', 'Newest posting'], ['salary', 'Highest salary'], ['title', 'Title A–Z'], ...(hasHome ? [['distance', 'Nearest home']] : [])]} />
           <button type="button" onClick={reset} className="btn self-end">Clear all</button>
         </div>
       )}

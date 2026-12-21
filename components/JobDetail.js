@@ -4,12 +4,14 @@ import { useId, useState } from 'react';
 import { ExternalLink, Navigation, TrainFront, X } from 'lucide-react';
 import { FIT_HINTS } from '@/lib/config';
 import { isMapped } from '@/lib/geo';
+import { describeAge, getFreshness } from '@/lib/freshness';
 import { formatExperience, formatSalary, getFit } from '@/lib/jobs';
-import { Avatar, FitBadge, Salary } from './Badges';
+import { Avatar, FitBadge, FreshnessBadge, Salary } from './Badges';
 import { Place } from './JobList';
 import { StatusSelect } from './StatusSelect';
 import { useTracking } from './TrackingProvider';
 import { NearestStation } from './Transit';
+import { useToday } from './useToday';
 
 const formatDate = (value) => new Date(`${value}T00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -72,6 +74,8 @@ export function JobDetail({ job, onClose }) {
   const { home, ready } = useTracking();
   const { company, experience, location, salary } = job;
   const estimated = salary.origin === 'research' && formatSalary(salary).label;
+  const today = useToday();
+  const freshness = today && getFreshness(job, { today });
 
   return (
     <article aria-label={`${job.title} at ${company.name}`}>
@@ -88,6 +92,12 @@ export function JobDetail({ job, onClose }) {
         <Salary salary={salary} className="text-xl" />
         <Place job={job} home={home} />
         <NearestStation job={job} />
+        {freshness && (
+          <p className="flex flex-wrap items-center gap-2 text-xs text-muted">
+            <FreshnessBadge level={freshness.level} />
+            <span>{describeAge(freshness)}</span>
+          </p>
+        )}
         <div className="flex flex-wrap items-center gap-2">
           <StatusSelect job={job} />
           <FitBadge fit={getFit(job)} />

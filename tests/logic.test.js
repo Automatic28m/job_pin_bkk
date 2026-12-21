@@ -109,3 +109,18 @@ describe('getStats', () => {
     expect(upcoming.map(({ type, when }) => [type, when])).toEqual([['followUp', '2027-01-05'], ['interview', '2027-01-12T10:00']]);
   });
 });
+
+describe('filterJobs by posting age', () => {
+  const sample = [
+    { id: 'a', postingStatus: 'open', postedUpdatedAt: '2026-12-29' },
+    { id: 'b', postingStatus: 'open', postedUpdatedAt: '2026-09-01' },
+    { id: 'c', postingStatus: 'closed', postedUpdatedAt: '2026-12-30' },
+    { id: 'd', postingStatus: 'open', postedUpdatedAt: '2026-11-20' },
+  ].map((job) => ({ ...job, title: job.id, company: { name: '' }, category: '', location: { label: '', stations: [] }, summary: '', qualifications: [], experience: {} }));
+  const today = '2026-12-31';
+
+  it('hides likely expired and closed postings', () => expect(ids(filterJobs(sample, { freshness: 'current', today }))).toEqual(['a', 'd']));
+  it('keeps one level', () => expect(ids(filterJobs(sample, { freshness: 'aging', today }))).toEqual(['d']));
+  it('ignores the age filter until today is known', () => expect(filterJobs(sample, { freshness: 'current' })).toHaveLength(4));
+  it('sorts the newest posting first', () => expect(ids(filterJobs(sample, { sort: 'newest', today }))).toEqual(['c', 'a', 'd', 'b']));
+});
