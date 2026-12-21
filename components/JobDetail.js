@@ -13,6 +13,7 @@ import { StatusSelect } from './StatusSelect';
 import { useTracking } from './TrackingProvider';
 import { NearestStation } from './Transit';
 import { useToday } from './useToday';
+import { Tooltip } from './Tooltip';
 
 const formatDate = (value) => new Date(`${value}T00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -86,7 +87,7 @@ export function JobDetail({ job, onClose }) {
           <h2 className="text-lg leading-snug font-semibold">{job.title}</h2>
           <p className="text-sm text-muted">{company.name}</p>
         </div>
-        <button type="button" onClick={onClose} aria-label="Close details" className="btn btn-icon -mt-1 -mr-1"><X size={18} aria-hidden /></button>
+        <Tooltip label="Close"><button type="button" onClick={onClose} aria-label="Close details" className="btn btn-icon -mt-1 -mr-1"><X size={18} aria-hidden /></button></Tooltip>
       </header>
 
       <div className="space-y-3 pb-4">

@@ -7,6 +7,7 @@ import { LayoutDashboard, List, Map, Settings as SettingsIcon } from 'lucide-rea
 import { SITE } from '@/lib/config';
 import { Settings } from './Settings';
 import { useTracking } from './TrackingProvider';
+import { Tooltip } from './Tooltip';
 
 const LINKS = [['/', 'Map', Map], ['/dashboard/', 'Dashboard', LayoutDashboard], ['/jobs/', 'Jobs', List]];
 
@@ -36,7 +37,7 @@ export function Shell({ children }) {
           ))}
         </nav>
         <div className={onMap ? 'panel !rounded-full' : 'flex w-40 justify-end'}>
-          <button type="button" aria-label="Settings" onClick={() => setSettings(true)} className="btn btn-icon"><SettingsIcon size={18} aria-hidden /></button>
+          <Tooltip label="Settings"><button type="button" aria-label="Settings" onClick={() => setSettings(true)} className="btn btn-icon"><SettingsIcon size={18} aria-hidden /></button></Tooltip>
         </div>
       </header>
 

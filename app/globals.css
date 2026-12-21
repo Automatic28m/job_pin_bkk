@@ -142,6 +142,12 @@
   .btn-primary { background: var(--primary); color: var(--on-primary); border-color: transparent; }
   .btn-primary:hover { background: color-mix(in srgb, var(--primary) 90%, var(--text)); }
   .btn-icon { width: 44px; padding: 0; flex: none; border-color: transparent; }
+  .tooltip {
+    position: fixed; z-index: 60; pointer-events: none; max-width: 240px; padding: 4px 8px; border-radius: 6px;
+    font-size: 12px; font-weight: 500; line-height: 1.35; white-space: nowrap;
+    color: var(--bg); background: var(--text); box-shadow: 0 2px 8px rgb(2 21 38 / .25);
+    animation: tooltip-in 120ms ease-out;
+  }
   .status-chip {
     display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 9999px;
     font-size: 12px; font-weight: 500; white-space: nowrap;
@@ -161,3 +167,5 @@
 .dark .maplibregl-ctrl-attrib-button { filter: invert(1); }
 /* One line on narrow phones, so it stays clear of the compass. */
 @media (max-width: 1023px) { .maplibregl-map .maplibregl-ctrl-attrib-inner { font-size: 11px; white-space: nowrap; } }
+
+@keyframes tooltip-in { from { opacity: 0; } }

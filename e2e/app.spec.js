@@ -237,7 +237,8 @@ test.describe('desktop', () => {
     // The visible map lies between the job list (left 392 px) and the details (right 424 px), below the header (72 px).
     const middle = { x: 392 + (1440 - 392 - 424) / 2, y: 72 + (900 - 72 - 16) / 2 };
     const pin = page.locator('.maplibregl-marker').filter({ has: page.locator('button.size-12') });
-    const offset = async () => { const b = await pin.boundingBox(); return Math.hypot(b.x + b.width / 2 - middle.x, b.y + b.height / 2 - middle.y); };
+    // The selected pin may not be drawn yet; keep polling until it is.
+    const offset = async () => { const b = await pin.boundingBox(); return b ? Math.hypot(b.x + b.width / 2 - middle.x, b.y + b.height / 2 - middle.y) : Infinity; };
     await expect.poll(offset).toBeLessThan(8);
     await page.mouse.move(700, 450);
     await page.mouse.down();
@@ -371,6 +372,51 @@ test.describe('desktop', () => {
     await page.goto('/jobs/');
     await expect(page.getByText('This browser blocks site storage.')).toBeVisible();
     await expect(page.locator('li.card')).toHaveCount(14);
+  });
+
+  test('names icon buttons in a tooltip on hover and keyboard focus', async ({ page }) => {
+    const tip = page.locator('[data-tooltip]');
+    const inWindow = async () => {
+      const box = await tip.boundingBox();
+      const size = page.viewportSize();
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(size.width);
+    };
+    await page.goto('/');
+    await mapReady(page);
+
+    await page.getByRole('button', { name: 'Zoom in' }).hover();
+    await expect(tip).toHaveText('Zoom in');
+    await inWindow();
+    const zoomIn = await page.getByRole('button', { name: 'Zoom in' }).boundingBox();
+    expect((await tip.boundingBox()).x + (await tip.boundingBox()).width).toBeLessThanOrEqual(zoomIn.x);
+    await page.mouse.move(700, 450);
+    await expect(tip).toHaveCount(0);
+
+    await page.getByRole('button', { name: 'Settings' }).hover();
+    await expect(tip).toHaveText('Settings');
+    await inWindow();
+    await page.keyboard.press('Escape');
+    await expect(tip).toHaveCount(0);
+
+    // An open menu hides its button's tip.
+    await page.getByRole('button', { name: 'Transit lines' }).click();
+    await page.getByRole('button', { name: 'Transit lines' }).hover();
+    await page.waitForTimeout(600);
+    await expect(tip).toHaveCount(0);
+    await page.keyboard.press('Escape');
+
+    await page.getByRole('searchbox', { name: 'Search jobs' }).focus();
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: 'More filters' })).toBeFocused();
+    await expect(tip).toHaveText('More filters');
+    await page.keyboard.press('Tab');
+    await expect(tip).toHaveCount(0);
+
+    await page.getByRole('button', { name: 'Settings' }).click();
+    const close = page.getByRole('dialog').getByRole('button', { name: 'Close settings' });
+    await close.hover();
+    await expect(page.getByRole('dialog').locator('[data-tooltip]')).toHaveText('Close');
   });
 });
 

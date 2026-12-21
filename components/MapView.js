@@ -18,6 +18,7 @@ import { MapControls } from './MapControls';
 import { useTracking } from './TrackingProvider';
 import { TransitControl, transitIds, useTransit } from './Transit';
 import { useTrackpadTwist } from './useTrackpadTwist';
+import { Tooltip } from './Tooltip';
 
 setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
 
@@ -221,7 +222,7 @@ export default function MapView({ jobs, selectedId, onSelect, picking, onPick, p
       )}
       {map && !failed && (
         <MapControls map={map} style={{ marginRight: padding.right > 100 ? padding.right : 0, '--controls-top': picking ? '80px' : '12px', '--controls-bottom': `${padding.bottom + 28}px` }}>
-          {selectedGroup && <button type="button" aria-label="Show the selected job on the map" title="Show selected job" onClick={focusSelected} className="btn btn-icon"><LocateFixed size={18} aria-hidden /></button>}
+          {selectedGroup && <Tooltip label="Show the selected job" side="left"><button type="button" aria-label="Show the selected job on the map" onClick={focusSelected} className="btn btn-icon"><LocateFixed size={18} aria-hidden /></button></Tooltip>}
           <TransitControl prefs={transit.prefs} change={transit.change} />
         </MapControls>
       )}
