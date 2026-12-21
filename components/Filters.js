@@ -7,6 +7,7 @@ import { FITS, FIT_LABELS, FRESHNESS, FRESHNESS_LABELS, STATUSES, STATUS_LABELS 
 import { filterJobs, getFit } from '@/lib/jobs';
 import { useTracking } from './TrackingProvider';
 import { useToday } from './useToday';
+import { Tooltip } from './Tooltip';
 
 export const listedJobs = jobs.filter((job) => job.postingStatus !== 'removed');
 const categories = [...new Set(listedJobs.map((job) => job.category))].sort();
@@ -60,13 +61,15 @@ export function Filters({ controls }) {
             className="field pl-10 [&::-webkit-search-cancel-button]:hidden"
           />
           {filters.query && (
-            <button type="button" aria-label="Clear search" onClick={() => set({ query: '' })} className="absolute top-0 right-0 grid size-11 place-items-center text-muted"><X size={16} aria-hidden /></button>
+            <Tooltip label="Clear search"><button type="button" aria-label="Clear search" onClick={() => set({ query: '' })} className="absolute top-0 right-0 grid size-11 place-items-center text-muted"><X size={16} aria-hidden /></button></Tooltip>
           )}
         </div>
-        <button type="button" aria-expanded={open} aria-label={extra ? `More filters, ${extra} active` : 'More filters'} onClick={() => setOpen(!open)} className={`btn btn-icon relative ${open ? 'bg-hover' : ''}`}>
-          <SlidersHorizontal size={18} aria-hidden />
-          {extra > 0 && <span className="absolute top-1 right-1 grid size-4 place-items-center rounded-full bg-primary text-[10px] text-on-primary">{extra}</span>}
-        </button>
+        <Tooltip label={extra ? `More filters (${extra} active)` : 'More filters'}>
+          <button type="button" aria-expanded={open} aria-label={extra ? `More filters, ${extra} active` : 'More filters'} onClick={() => setOpen(!open)} className={`btn btn-icon relative ${open ? 'bg-hover' : ''}`}>
+            <SlidersHorizontal size={18} aria-hidden />
+            {extra > 0 && <span className="absolute top-1 right-1 grid size-4 place-items-center rounded-full bg-primary text-[10px] text-on-primary">{extra}</span>}
+          </button>
+        </Tooltip>
       </div>
 
       <div role="group" aria-label="Experience fit" className="flex flex-wrap gap-1">

@@ -6,6 +6,7 @@ import { Download, House, Monitor, Moon, Sun, Upload, X } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { localToday } from './StatusSelect';
 import { useTracking } from './TrackingProvider';
+import { Tooltip } from './Tooltip';
 
 const THEMES = [['system', 'System', Monitor], ['light', 'Light', Sun], ['dark', 'Dark', Moon]];
 
@@ -41,7 +42,7 @@ export function Settings({ open, onClose }) {
       <div className="max-h-[calc(100dvh-32px)] space-y-6 overflow-y-auto p-5">
         <div className="flex items-center justify-between">
           <h2 id="settings-title" className="text-lg font-semibold">Settings</h2>
-          <button type="button" onClick={onClose} aria-label="Close settings" className="btn btn-icon"><X size={18} aria-hidden /></button>
+          <Tooltip label="Close"><button type="button" onClick={onClose} aria-label="Close settings" className="btn btn-icon"><X size={18} aria-hidden /></button></Tooltip>
         </div>
 
         <fieldset>
