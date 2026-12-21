@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { House, LoaderCircle, RotateCw } from 'lucide-react';
+import { House, LoaderCircle, LocateFixed, RotateCw } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { Map as MapLibreMap, Marker, setWorkerUrl } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -177,10 +177,12 @@ export default function MapView({ jobs, selectedId, onSelect, picking, onPick, p
     return () => { map.off('zoomend', update); map.off('click', close); };
   }, [map, groups]);
 
-  useEffect(() => {
-    const target = groups.find((group) => group.jobs.some((job) => job.id === selectedId));
-    if (map && target) map.easeTo({ center: [target.lng, target.lat], zoom: Math.max(map.getZoom(), 14), padding: initial.current.padding, duration: 600 });
-  }, [map, selectedId]); // eslint-disable-line react-hooks/exhaustive-deps -- move only when the selection changes
+  const selectedGroup = groups.find((group) => group.jobs.some((job) => job.id === selectedId));
+  const focusSelected = () => {
+    if (map && selectedGroup) map.easeTo({ center: [selectedGroup.lng, selectedGroup.lat], zoom: Math.max(map.getZoom(), 14), padding: initial.current.padding, duration: 600 });
+  };
+
+  useEffect(focusSelected, [map, selectedId]); // eslint-disable-line react-hooks/exhaustive-deps -- move only when the selection changes
 
   useEffect(() => {
     if (!map || !picking) return undefined;
@@ -197,7 +199,7 @@ export default function MapView({ jobs, selectedId, onSelect, picking, onPick, p
   };
 
   return (
-    <div className="absolute inset-0" data-map-state={state} data-map-tilted={tilted} data-transit-lines={drawnLines} style={{ '--attribution-right': `${padding.right > 100 ? padding.right : 0}px`, '--attribution-bottom': `${padding.bottom > 100 ? padding.bottom - 8 : 0}px` }}>
+    <div className="absolute inset-0 isolate" data-map-state={state} data-map-tilted={tilted} data-transit-lines={drawnLines} style={{ '--attribution-right': `${padding.right > 100 ? padding.right : 0}px`, '--attribution-bottom': `${padding.bottom > 100 ? padding.bottom - 8 : 0}px` }}>
       <div ref={container} className="size-full bg-bg" aria-label="Map of jobs in Bangkok" role="region" />
       {map && !failed && clusters.map((cluster) => (
         <MapMarker key={cluster.key} map={map} lat={cluster.lat} lng={cluster.lng} raised={openKey === cluster.key || cluster.jobs.some((job) => job.id === selectedId)}>
@@ -219,6 +221,7 @@ export default function MapView({ jobs, selectedId, onSelect, picking, onPick, p
       )}
       {map && !failed && (
         <MapControls map={map} style={{ marginRight: padding.right > 100 ? padding.right : 0, '--controls-top': picking ? '80px' : '12px', '--controls-bottom': `${padding.bottom + 28}px` }}>
+          {selectedGroup && <button type="button" aria-label="Show the selected job on the map" title="Show selected job" onClick={focusSelected} className="btn btn-icon"><LocateFixed size={18} aria-hidden /></button>}
           <TransitControl prefs={transit.prefs} change={transit.change} />
         </MapControls>
       )}

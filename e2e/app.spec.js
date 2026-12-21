@@ -158,8 +158,14 @@ test.describe('desktop', () => {
     expect(await names()).toEqual(before);
     const sizes = await pins(page).evaluateAll((list) => list.map((pin) => { const box = pin.getBoundingClientRect(); return [Math.round(box.width), Math.round(box.height)]; }));
     for (const [width, height] of sizes) expect(width).toBe(height);
-    await page.getByRole('button', { name: /Ricoh/ }).last().click();
-    await expect(page.getByRole('article')).toContainText('Ricoh');
+    // Pins under a side panel cannot be clicked, so pick one that is in the open part of the map.
+    const open = await pins(page).evaluateAll((list) => list.findIndex((pin) => {
+      const box = pin.getBoundingClientRect();
+      return pin.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+    }));
+    expect(open).toBeGreaterThanOrEqual(0);
+    await pins(page).nth(open).click();
+    await expect(page.getByRole('article').or(page.getByText(/jobs at/))).toBeVisible();
     await page.getByRole('button', { name: 'Switch to 2D' }).click();
     await expect(tilt).toHaveCount(0);
     await page.getByRole('button', { name: 'Switch to 3D' }).click();
@@ -218,6 +224,28 @@ test.describe('desktop', () => {
     await expect(slider).toHaveValue('-40');
     await twist([-10, -30, -45]);
     await expect(slider).toHaveValue('0');
+  });
+
+  test('keeps pins under the job details and brings the selected pin back to the middle', async ({ page }) => {
+    await page.goto('/?job=jobthai-1974720');
+    await mapReady(page);
+    const details = page.getByRole('region', { name: 'Job details' });
+    await expect(details).toBeVisible();
+    const box = await details.boundingBox();
+    const covered = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('.maplibregl-marker') !== null, { x: box.x + 24, y: box.y + 200 });
+    expect(covered).toBe(false);
+    // The visible map lies between the job list (left 392 px) and the details (right 424 px), below the header (72 px).
+    const middle = { x: 392 + (1440 - 392 - 424) / 2, y: 72 + (900 - 72 - 16) / 2 };
+    const pin = page.locator('.maplibregl-marker').filter({ has: page.locator('button.size-12') });
+    const offset = async () => { const b = await pin.boundingBox(); return Math.hypot(b.x + b.width / 2 - middle.x, b.y + b.height / 2 - middle.y); };
+    await expect.poll(offset).toBeLessThan(8);
+    await page.mouse.move(700, 450);
+    await page.mouse.down();
+    await page.mouse.move(400, 300, { steps: 8 });
+    await page.mouse.up();
+    await expect.poll(offset).toBeGreaterThan(100);
+    await page.getByRole('button', { name: 'Show the selected job on the map' }).click();
+    await expect.poll(offset).toBeLessThan(8);
   });
 
   test('ignores an unknown job id', async ({ page }) => {
