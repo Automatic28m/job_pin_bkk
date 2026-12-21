@@ -45,8 +45,8 @@ describe('stationFeatures', () => {
   it('gives each station the logo of its line', () => {
     const { features } = stationFeatures([line('a', [station('One', 13.7, 100.5), station('Two', 13.8, 100.5)])]);
     expect(features.map(({ properties }) => properties)).toEqual([
-      { logo: 'a', colour: '#112233', label: 'One', offset: [0, 0] },
-      { logo: 'a', colour: '#112233', label: 'Two', offset: [0, 0] },
+      { logo: 'a', colour: '#112233', label: 'One', offset: [0, 0], interchange: false },
+      { logo: 'a', colour: '#112233', label: 'Two', offset: [0, 0], interchange: false },
     ]);
     expect(features[0].geometry).toEqual({ type: 'Point', coordinates: [100.5, 13.7] });
   });
@@ -54,6 +54,10 @@ describe('stationFeatures', () => {
     const { features } = stationFeatures([line('a', [station('Siam', 13.7456, 100.5341)]), line('b', [station('Siam', 13.7457, 100.5342)])]);
     expect(features.map(({ properties }) => [properties.logo, properties.label, properties.offset[0]])).toEqual([['a', 'Siam', -17], ['b', '', 17]]);
     expect(features[1].geometry).toEqual(features[0].geometry);
+  });
+  it('marks stations shared by lines as interchanges, so they stay on the zoomed-out map', () => {
+    const { features } = stationFeatures([line('a', [station('Siam', 13.7456, 100.5341), station('Chit Lom', 13.744, 100.543)]), line('b', [station('Siam', 13.7457, 100.5342)])]);
+    expect(features.map(({ properties }) => [properties.logo, properties.interchange])).toEqual([['a', true], ['b', true], ['a', false]]);
   });
   it('joins both names when a shared station is named differently', () => {
     const { features } = stationFeatures([line('a', [station('Asok', 13.7456, 100.5341)]), line('b', [station('Sukhumvit', 13.7457, 100.5342)])]);
