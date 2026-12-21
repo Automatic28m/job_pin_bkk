@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node scripts/copy-map-worker.mjs && next dev",
     "validate": "node scripts/validate-jobs.mjs",
+    "network": "node scripts/build-network.mjs",
     "build": "npm run validate && node scripts/copy-map-worker.mjs && next build",
     "preview": "node scripts/serve-out.mjs",
     "deploy": "npm run build && npx wrangler@4.176.0 pages deploy --branch main",

@@ -36,7 +36,7 @@ export function BottomSheet({ snap, onSnap, label, children }) {
   };
 
   return (
-    <section ref={sheet} aria-label={label} className={`panel sheet fixed inset-x-0 z-20 flex flex-col !rounded-b-none ${height === null ? 'transition-[height] duration-200 ease-out' : ''}`} style={{ bottom: 'var(--nav-height)', height: height ?? HEIGHTS[snap] }}>
+    <section ref={sheet} aria-label={label} className={`panel panel-read sheet fixed inset-x-0 z-20 flex flex-col !rounded-b-none ${height === null ? 'transition-[height] duration-200 ease-out' : ''}`} style={{ bottom: 'var(--nav-height)', height: height ?? HEIGHTS[snap] }}>
       <button type="button" aria-label={snap === 'full' ? 'Collapse panel' : 'Expand panel'} onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onClick={toggle} className="grid h-8 w-full flex-none touch-none place-items-center">
         <span className="h-1 w-10 rounded-full bg-control" />
       </button>

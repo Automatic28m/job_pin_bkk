@@ -45,9 +45,10 @@ export function TransitControl({ prefs, change }) {
 
   return (
     <div ref={root} className="relative">
-      <button ref={button} type="button" aria-label="Transit lines" aria-expanded={open} onClick={() => setOpen(!open)} className={`btn btn-icon ${prefs.on ? 'text-primary' : 'text-muted'} ${open ? 'bg-hover' : ''}`}><TrainFront size={18} aria-hidden /></button>
+      <button ref={button} type="button" aria-label="Transit lines" aria-expanded={open} onClick={() => setOpen(!open)} className={`btn btn-icon ${prefs.on ? '' : '!text-muted'} ${open ? 'bg-hover' : ''}`}><TrainFront size={18} aria-hidden /></button>
       {open && (
-        <div role="group" aria-label="Transit lines" className="absolute top-0 right-full mr-3 max-h-[calc(100dvh-var(--nav-height)-96px)] w-64 overflow-y-auto rounded-2xl border border-divider bg-surface p-2 text-sm text-text shadow-xl lg:top-auto lg:bottom-0 lg:max-h-[calc(100dvh-144px)]">
+        <div role="group" aria-label="Transit lines" className="panel panel-read absolute top-0 right-full mr-3 w-64 text-sm text-text lg:top-auto lg:bottom-0">
+          <div className="max-h-[calc(100dvh-var(--nav-height)-96px)] overflow-y-auto p-2 lg:max-h-[calc(100dvh-196px)]">
           <button type="button" role="switch" aria-checked={prefs.on} onClick={() => change({ on: !prefs.on })} className="flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-2 font-semibold hover:bg-hover">
             Show transit lines
             <span aria-hidden className={`flex h-6 w-10 flex-none items-center rounded-full border p-0.5 transition-colors ${prefs.on ? 'justify-end border-primary bg-primary' : 'border-control'}`}><span className={`size-4 rounded-full ${prefs.on ? 'bg-on-primary' : 'bg-control'}`} /></span>
@@ -62,6 +63,7 @@ export function TransitControl({ prefs, change }) {
             ))}
           </div>
           <p className="border-t border-divider px-2 pt-2 pb-1 text-xs text-muted">Logos belong to the rail operators. <a href="/transit/CREDITS.txt" target="_blank" rel="noreferrer" className="underline underline-offset-2">Credits</a></p>
+          </div>
         </div>
       )}
     </div>

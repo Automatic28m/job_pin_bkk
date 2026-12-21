@@ -127,10 +127,116 @@ test.describe('desktop', () => {
     await expect(nearest.getByRole('img', { name: 'BTS Sukhumvit Line' })).toBeVisible();
   });
 
+  test('resets to the whole city, facing north in 2D', async ({ page }) => {
+    await page.goto('/?job=jobthai-1974717');
+    await mapReady(page);
+    await page.waitForTimeout(800);
+    await page.getByRole('button', { name: 'Switch to 3D' }).click();
+    await expect(page.getByRole('slider', { name: 'Tilt' })).toHaveValue('50');
+    await page.getByRole('slider', { name: 'Turn the map' }).fill('90');
+    await expect(page.getByRole('button', { name: /faces east/ })).toBeVisible();
+    await page.getByRole('button', { name: 'Show all of Bangkok' }).click();
+    await expect(page.getByRole('button', { name: 'Switch to 3D' })).toBeVisible();
+    await expect(page.getByRole('slider', { name: 'Turn the map' })).toHaveValue('0');
+    // Every pin, from Nong Chok to Rama 3, is between the two panels and on the screen.
+    await expect.poll(() => pins(page).evaluateAll((list) => list.every((pin) => { const box = pin.getBoundingClientRect(); return box.left > 0 && box.right < window.innerWidth && box.top > 0 && box.bottom < window.innerHeight; }))).toBe(true);
+    expect((await pins(page).count())).toBeGreaterThan(5);
+  });
+
+  test('tilts with the slider and keeps pins upright, grouped and clickable', async ({ page }) => {
+    await page.goto('/');
+    await mapReady(page);
+    await page.waitForTimeout(500);
+    const names = () => pins(page).evaluateAll((list) => list.map((pin) => pin.ariaLabel).sort());
+    const before = await names();
+    await page.getByRole('button', { name: 'Switch to 3D' }).click();
+    const tilt = page.getByRole('slider', { name: 'Tilt' });
+    await expect(tilt).toHaveValue('50');
+    await tilt.fill('30');
+    await expect(tilt).toHaveValue('30');
+    await page.getByRole('slider', { name: 'Turn the map' }).fill('60');
+    expect(await names()).toEqual(before);
+    const sizes = await pins(page).evaluateAll((list) => list.map((pin) => { const box = pin.getBoundingClientRect(); return [Math.round(box.width), Math.round(box.height)]; }));
+    for (const [width, height] of sizes) expect(width).toBe(height);
+    await page.getByRole('button', { name: /Ricoh/ }).last().click();
+    await expect(page.getByRole('article')).toContainText('Ricoh');
+    await page.getByRole('button', { name: 'Switch to 2D' }).click();
+    await expect(tilt).toHaveCount(0);
+    await page.getByRole('button', { name: 'Switch to 3D' }).click();
+    await expect(tilt).toHaveValue('30');
+  });
+
+  test('turns by dragging the map or the compass and settles on north', async ({ page }) => {
+    await page.goto('/');
+    await mapReady(page);
+    await page.waitForTimeout(500);
+    const slider = page.getByRole('slider', { name: 'Turn the map' });
+    const bearing = async () => Number(await slider.inputValue());
+    await page.mouse.move(800, 400);
+    await page.mouse.down({ button: 'right' });
+    await page.mouse.move(950, 400, { steps: 10 });
+    await page.mouse.up({ button: 'right' });
+    await expect.poll(async () => Math.abs(await bearing())).toBeGreaterThan(20);
+    await expect(page.getByRole('button', { name: 'Switch to 3D' })).toBeVisible();
+    await page.waitForTimeout(800);
+
+    const compass = page.getByRole('button', { name: /^Face north/ });
+    await compass.click();
+    await expect.poll(bearing).toBe(0);
+    await page.waitForTimeout(600);
+    const box = await compass.boundingBox();
+    const at = (degrees, radius = 18) => [box.x + box.width / 2 + radius * Math.sin((degrees * Math.PI) / 180), box.y + box.height / 2 - radius * Math.cos((degrees * Math.PI) / 180)];
+    await page.mouse.move(...at(0));
+    await page.mouse.down();
+    for (let angle = 5; angle <= 90; angle += 5) await page.mouse.move(...at(angle));
+    await expect.poll(async () => Math.abs((await bearing()) + 90)).toBeLessThanOrEqual(2);
+    for (let angle = 85; angle >= 5; angle -= 5) await page.mouse.move(...at(angle));
+    await expect.poll(bearing).toBe(0);
+    await page.mouse.up();
+    await expect.poll(bearing).toBe(0);
+
+    await slider.focus();
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(bearing).toBe(2);
+  });
+
+  test('turns with a trackpad twist where the browser reports it', async ({ page }) => {
+    await page.goto('/');
+    await mapReady(page);
+    await page.waitForTimeout(500);
+    const twist = (steps) => page.locator('.maplibregl-canvas-container').evaluate((element, list) => {
+      const send = (type, rotation) => element.dispatchEvent(Object.assign(new Event(type, { bubbles: true, cancelable: true }), { rotation, scale: 1, clientX: 800, clientY: 400 }));
+      send('gesturestart', 0);
+      for (const rotation of list) send('gesturechange', rotation);
+      send('gestureend', list.at(-1));
+    }, steps);
+    const slider = page.getByRole('slider', { name: 'Turn the map' });
+    await twist([2, 5]);
+    await expect(slider).toHaveValue('0');
+    await twist([5, 20, 48]);
+    await expect(slider).toHaveValue('-40');
+    await twist([-10, -30, -45]);
+    await expect(slider).toHaveValue('0');
+  });
+
   test('ignores an unknown job id', async ({ page }) => {
     await page.goto('/?job=does-not-exist');
     await mapReady(page);
     await expect(page.getByRole('article')).toHaveCount(0);
+  });
+
+  test('labels posting age and hides expired postings', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2027-02-15T10:00:00+07:00'));
+    await page.goto('/jobs/');
+    await expect(page.locator('li.card').getByText('Likely expired')).toHaveCount(8);
+    await page.getByRole('button', { name: 'More filters' }).click();
+    await page.getByLabel('Posting age').selectOption('current');
+    await expect(page.locator('li.card')).toHaveCount(6);
+    await page.goto('/?job=jobthai-1974759');
+    const detail = page.getByRole('article');
+    await expect(detail.getByText('Updated 18 Dec 2026 (59 days ago)')).toBeVisible();
+    await expect(detail.getByText('Aging', { exact: true })).toBeVisible();
   });
 
   test('filters, shows an empty state and clears it', async ({ page }) => {
@@ -193,6 +299,27 @@ test.describe('desktop', () => {
     await expect(page.getByText(/km straight line/).first()).toBeVisible();
   });
 
+  test('shows the train fare from home and the cost per month', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem('jobpin:v1', JSON.stringify({ version: 1, home: { lat: 13.8026, lng: 100.5538 }, applications: {} }));
+      window.localStorage.setItem('jobpin:work-days', '5');
+    });
+    await page.goto('/?job=jobthai-1974720');
+    const commute = page.getByRole('region', { name: 'Commute by train' });
+    await expect(commute.getByText('Cheapest route', { exact: true })).toBeVisible();
+    await expect(commute.getByText('Mo Chit → Chit Lom')).toBeVisible();
+    await expect(commute.getByText('Per month')).toBeVisible();
+    const month = commute.locator('dd').nth(2);
+    const five = await month.textContent();
+    await commute.getByLabel('Work days per week').selectOption('6');
+    await expect(month).not.toHaveText(five);
+  });
+
+  test('asks for a home before showing the train fare', async ({ page }) => {
+    await page.goto('/?job=jobthai-1974720');
+    await expect(page.getByRole('region', { name: 'Commute by train' }).getByRole('link', { name: 'Set home on map' })).toBeVisible();
+  });
+
   test('keeps the list working when the map cannot load', async ({ page }) => {
     await page.route('https://tiles.openfreemap.org/**', (route) => route.abort());
     await page.goto('/');
@@ -229,7 +356,9 @@ test.describe('phone', () => {
     const attribution = await page.locator('.maplibregl-ctrl-attrib').boundingBox();
     const sheet = await page.getByRole('region', { name: 'Job list' }).boundingBox();
     expect(attribution.y + attribution.height).toBeLessThanOrEqual(sheet.y);
-    await expect(page.getByRole('region', { name: 'Job list' })).toHaveCSS('backdrop-filter', 'none');
+    const compass = await page.getByRole('button', { name: /^Face north/ }).boundingBox();
+    expect(compass.y + compass.height).toBeLessThanOrEqual(attribution.y);
+    expect(compass.x + compass.width).toBeGreaterThan(PHONE.width - 20);
   });
 
   test('the sheet expands, collapses and drags, and Back closes a job', async ({ page }) => {

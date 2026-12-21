@@ -1,5 +1,5 @@
-import { Award, Bookmark, CalendarClock, CircleCheck, CircleX, GraduationCap, Send, TrendingUp, Undo2 } from 'lucide-react';
-import { FIT_HINTS, FIT_LABELS, STATUS_LABELS } from '@/lib/config';
+import { Award, Ban, Bookmark, CalendarClock, CalendarCheck, CalendarX, CircleCheck, CircleHelp, CircleX, GraduationCap, Hourglass, Send, Sparkles, TrendingUp, Undo2 } from 'lucide-react';
+import { FIT_HINTS, FIT_LABELS, FRESHNESS_HINTS, FRESHNESS_LABELS, STATUS_LABELS } from '@/lib/config';
 import { formatSalary, initials } from '@/lib/jobs';
 
 const FIT_ICONS = { open: GraduationCap, stretch: TrendingUp, experienced: Award };
@@ -19,6 +19,27 @@ export function StatusChip({ status }) {
   return (
     <span className="status-chip" style={{ '--chip': `var(--status-${status})` }}>
       <Icon size={13} aria-hidden /> {STATUS_LABELS[status]}
+    </span>
+  );
+}
+
+const FRESHNESS_STYLE = {
+  new: [Sparkles, 'var(--status-offer)'],
+  fresh: [Sparkles, 'var(--status-offer)'],
+  active: [CalendarCheck, 'var(--status-saved)'],
+  aging: [Hourglass, 'var(--status-interview)'],
+  likely_expired: [CalendarX, 'var(--status-rejected)'],
+  closed: [Ban, 'var(--status-saved)'],
+  unknown: [CircleHelp, 'var(--status-saved)'],
+};
+
+/** Posting age label. Cards pass `quiet` to leave out the ordinary "Active" state. */
+export function FreshnessBadge({ level, quiet = false }) {
+  if (!level || (quiet && level === 'active')) return null;
+  const [Icon, colour] = FRESHNESS_STYLE[level];
+  return (
+    <span title={FRESHNESS_HINTS[level]} className="status-chip" style={{ '--chip': colour }}>
+      <Icon size={13} aria-hidden /> {FRESHNESS_LABELS[level]}
     </span>
   );
 }
