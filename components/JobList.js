@@ -2,9 +2,11 @@
 
 import { MapPin } from 'lucide-react';
 import { distanceKm, isMapped } from '@/lib/geo';
+import { getFreshness } from '@/lib/freshness';
 import { getFit, getStatus } from '@/lib/jobs';
-import { Avatar, FitBadge, Salary, StatusChip } from './Badges';
+import { Avatar, FitBadge, FreshnessBadge, Salary, StatusChip } from './Badges';
 import { useTracking } from './TrackingProvider';
+import { useToday } from './useToday';
 
 export function Place({ job, home }) {
   const { label, precision } = job.location;
@@ -23,6 +25,7 @@ export function Place({ job, home }) {
 
 export function JobList({ jobs, selectedId, onSelect }) {
   const { applications, home } = useTracking();
+  const today = useToday();
   return (
     <ul className="divide-y divide-divider">
       {jobs.map((job) => {
@@ -39,7 +42,7 @@ export function JobList({ jobs, selectedId, onSelect }) {
                 <span className="flex flex-wrap gap-1.5 pt-0.5">
                   <FitBadge fit={getFit(job)} />
                   {status !== 'saved' && <StatusChip status={status} />}
-                  {job.postingStatus === 'closed' && <span className="rounded-full border border-divider px-2 py-0.5 text-xs">Closed</span>}
+                  {today && <FreshnessBadge level={getFreshness(job, { today }).level} quiet />}
                 </span>
               </span>
             </button>

@@ -226,6 +226,19 @@ test.describe('desktop', () => {
     await expect(page.getByRole('article')).toHaveCount(0);
   });
 
+  test('labels posting age and hides expired postings', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2027-02-15T10:00:00+07:00'));
+    await page.goto('/jobs/');
+    await expect(page.locator('li.card').getByText('Likely expired')).toHaveCount(8);
+    await page.getByRole('button', { name: 'More filters' }).click();
+    await page.getByLabel('Posting age').selectOption('current');
+    await expect(page.locator('li.card')).toHaveCount(6);
+    await page.goto('/?job=jobthai-1974759');
+    const detail = page.getByRole('article');
+    await expect(detail.getByText('Updated 18 Dec 2026 (59 days ago)')).toBeVisible();
+    await expect(detail.getByText('Aging', { exact: true })).toBeVisible();
+  });
+
   test('filters, shows an empty state and clears it', async ({ page }) => {
     await page.goto('/jobs/');
     await page.getByRole('button', { name: /^Open/ }).click();
@@ -284,6 +297,27 @@ test.describe('desktop', () => {
     await page.mouse.click(1200, 800);
     await expect(page.getByRole('img', { name: 'Home' })).toBeVisible();
     await expect(page.getByText(/km straight line/).first()).toBeVisible();
+  });
+
+  test('shows the train fare from home and the cost per month', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem('jobpin:v1', JSON.stringify({ version: 1, home: { lat: 13.8026, lng: 100.5538 }, applications: {} }));
+      window.localStorage.setItem('jobpin:work-days', '5');
+    });
+    await page.goto('/?job=jobthai-1974720');
+    const commute = page.getByRole('region', { name: 'Commute by train' });
+    await expect(commute.getByText('Cheapest route', { exact: true })).toBeVisible();
+    await expect(commute.getByText('Mo Chit → Chit Lom')).toBeVisible();
+    await expect(commute.getByText('Per month')).toBeVisible();
+    const month = commute.locator('dd').nth(2);
+    const five = await month.textContent();
+    await commute.getByLabel('Work days per week').selectOption('6');
+    await expect(month).not.toHaveText(five);
+  });
+
+  test('asks for a home before showing the train fare', async ({ page }) => {
+    await page.goto('/?job=jobthai-1974720');
+    await expect(page.getByRole('region', { name: 'Commute by train' }).getByRole('link', { name: 'Set home on map' })).toBeVisible();
   });
 
   test('keeps the list working when the map cannot load', async ({ page }) => {
