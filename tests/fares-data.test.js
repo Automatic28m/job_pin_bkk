@@ -43,5 +43,7 @@ describe('fare data', () => {
     expect(fares.systems['bts-green'].rule.combinedMax).toBe(65);
     expect(fares.systems['bts-green'].rule.core.fares).toEqual([17, 25, 28, 32, 35, 40, 43, 47]);
     expect(fares.systems['bts-gold'].rule.fare).toBe(17);
+    expect(fare('arl', 'Phaya Thai', 'Suvarnabhumi')).toBe(45);
+    expect(fare('arl', 'Makkasan', 'Hua Mak')).toBe(20);
   });
 });

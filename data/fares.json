@@ -2169,6 +2169,111 @@
     "conflict": "The Ananda blog still gives 16 baht (the 2023 rate)."
    }
   },
+  "arl": {
+   "name": "Airport Rail Link (City Line)",
+   "rule": {
+    "type": "matrix",
+    "stations": [
+     "Phaya Thai",
+     "Ratchaprarop",
+     "Makkasan",
+     "Ramkhamhaeng",
+     "Hua Mak",
+     "Ban Thap Chang",
+     "Lat Krabang",
+     "Suvarnabhumi"
+    ],
+    "fares": [
+     [
+      15,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45
+     ],
+     [
+      15,
+      15,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40
+     ],
+     [
+      20,
+      15,
+      15,
+      15,
+      20,
+      25,
+      30,
+      35
+     ],
+     [
+      25,
+      20,
+      15,
+      15,
+      15,
+      20,
+      25,
+      30
+     ],
+     [
+      30,
+      25,
+      20,
+      15,
+      15,
+      15,
+      20,
+      25
+     ],
+     [
+      35,
+      30,
+      25,
+      20,
+      15,
+      15,
+      15,
+      20
+     ],
+     [
+      40,
+      35,
+      30,
+      25,
+      20,
+      15,
+      15,
+      15
+     ],
+     [
+      45,
+      40,
+      35,
+      30,
+      25,
+      20,
+      15,
+      15
+     ]
+    ]
+   },
+   "source": {
+    "title": "Fare table image in the Siam Mandarina Hotel blog (uploaded February 2024), not an operator notice",
+    "url": "https://www.siammandarinahotel.com/th/blog/airport-link-info/",
+    "effective": null,
+    "verified": false,
+    "checked": "2026-12-21"
+   }
+  },
   "srt-red": {
    "name": "SRT Red Lines (Dark Red and Light Red share one fare table)",
    "rule": {
@@ -2437,7 +2542,5 @@
   "url": "https://www.mrta.co.th/th/fares",
   "checked": "2026-12-21"
  },
- "missing": [
-  "arl"
- ]
+ "missing": []
 }
