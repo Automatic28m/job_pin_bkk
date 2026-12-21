@@ -20,7 +20,9 @@
   --control-border: var(--slate-450);
   --divider: rgb(2 21 38 / .10);
   --hover: rgb(2 21 38 / .05);
-  --glass: rgb(255 255 255 / .85);
+  --glass: rgb(255 255 255 / .50);      --glass-read: rgb(255 255 255 / .72);
+  --glass-edge: rgb(255 255 255 / .75); --glass-shine: rgb(255 255 255 / .55);
+  --north: #D4382F;
   --status-saved: #5B6B7A;     --status-applied: #03346E;
   --status-interview: #7A5C00; --status-offer: #1B6E45;
   --status-rejected: #A8323A;  --status-withdrawn: #6A5580;
@@ -36,7 +38,9 @@
   --control-border: var(--slate-500);
   --divider: rgb(241 246 250 / .12);
   --hover: rgb(241 246 250 / .07);
-  --glass: rgb(10 34 56 / .85);
+  --glass: rgb(12 40 66 / .62);         --glass-read: rgb(10 34 56 / .70);
+  --glass-edge: rgb(190 220 245 / .24); --glass-shine: rgb(190 220 245 / .13);
+  --north: #FF6B61;
   --status-saved: #93A7B8;     --status-applied: #6EACDA;
   --status-interview: #E2E2B6; --status-offer: #6FCF97;
   --status-rejected: #F28B91;  --status-withdrawn: #BCA6D6;
@@ -45,7 +49,7 @@
 
 /* 3. Component */
 :root {
-  --panel-bg: var(--glass);    --panel-radius: 24px;  --panel-blur: 20px;
+  --panel-bg: var(--glass);    --panel-radius: 24px;  --panel-blur: 22px;
   --panel-shadow: 0 8px 30px rgb(2 21 38 / .14), 0 1px 3px rgb(2 21 38 / .10);
   --pin-ring: var(--surface);
   --focus-ring: var(--primary);
@@ -74,21 +78,58 @@
 }
 
 @layer components {
-  .panel {
-    background: var(--panel-bg);
-    border: 1px solid var(--divider);
-    border-radius: var(--panel-radius);
-    box-shadow: var(--panel-shadow);
-    backdrop-filter: blur(var(--panel-blur)) saturate(1.3);
+  /* The glass is a layer behind the content. A filter on the panel itself would stop menus inside it from blurring the map. */
+  .panel { position: relative; isolation: isolate; border: 0; border-radius: var(--panel-radius); box-shadow: var(--panel-shadow); }
+  .panel::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+    background: linear-gradient(155deg, var(--glass-shine), transparent 38%, transparent 72%, var(--glass-shine)), var(--panel-bg);
+    box-shadow: inset 0 0 0 1px var(--glass-edge), inset 0 1px 2px var(--glass-edge);
+    backdrop-filter: blur(var(--panel-blur)) saturate(1.8);
   }
-  /* Solid on phones: blurring over the map leaves a blank strip in Chromium and slows dragging. */
-  .panel.sheet { background: var(--surface); backdrop-filter: none; }
+  .panel-read { --panel-bg: var(--glass-read); }
+  /* A wider blur leaves a sharp strip at the screen edge in Chromium on high-density phones. */
+  .panel.sheet, nav.panel-bar { --panel-blur: 12px; }
+  .panel-bar { border-radius: 0; box-shadow: 0 0 0 1px var(--divider); }
+
+  /* Map controls: one column on a computer; on a phone, the 3D and compass controls sit above the sheet. */
+  .map-controls {
+    position: absolute; z-index: 10; top: var(--controls-top); right: 12px; bottom: var(--controls-bottom);
+    display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none;
+  }
+  .map-controls:has([aria-expanded='true']) { z-index: 30; }
+  .map-controls .panel { pointer-events: auto; }
+  .map-controls-view { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+  .slider-tilt { width: 88px; margin-right: 14px; }
+  @media (min-width: 1024px) {
+    .map-controls { top: auto; right: 16px; bottom: 48px; }
+    .map-controls-view { display: contents; }
+    .map-controls-zoom { order: 1; }
+    .map-controls-tilt { order: 2; flex-direction: column; }
+    .map-controls-layers { order: 3; }
+    .map-controls-compass { order: 4; }
+    .slider.slider-tilt { writing-mode: vertical-lr; direction: rtl; width: 24px; height: 96px; margin: 0 0 14px; }
+  }
+
+  .slider { appearance: none; height: 24px; background: transparent; cursor: pointer; touch-action: none; }
+  .slider::-webkit-slider-runnable-track { block-size: 4px; border-radius: 4px; background: var(--slider-track); }
+  .slider::-moz-range-track { block-size: 4px; border-radius: 4px; background: var(--slider-track); }
+  .slider::-webkit-slider-thumb { appearance: none; inline-size: 16px; block-size: 16px; margin-block-start: -6px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 1px var(--control-border), 0 1px 4px rgb(2 21 38 / .35); }
+  .slider::-moz-range-thumb { inline-size: 16px; block-size: 16px; border: 0; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 1px var(--control-border), 0 1px 4px rgb(2 21 38 / .35); }
+  .slider { --slider-track: color-mix(in srgb, var(--text) 45%, transparent); }
+  /* The gap in the middle marks north. */
+  .slider-turn { --slider-track: linear-gradient(90deg, color-mix(in srgb, var(--text) 45%, transparent) 47%, var(--north) 47% 53%, color-mix(in srgb, var(--text) 45%, transparent) 53%); }
+
+  .pin { position: relative; transition: transform 350ms ease-out; }
+  .pin-stem { position: absolute; top: 100%; left: 50%; width: 3px; height: 16px; margin-left: -1.5px; border-radius: 0 0 3px 3px; background: var(--primary); opacity: 0; transition: opacity 350ms; pointer-events: none; }
+  [data-map-tilted='true'] .pin { transform: translateY(calc(-50% - 16px)); }
+  [data-map-tilted='true'] .pin-stem { opacity: 1; }
   .card { background: var(--surface); border: 1px solid var(--divider); border-radius: 16px; }
   .field {
     min-height: 44px; width: 100%; padding: 0 12px;
     font-size: 16px; color: var(--text);
     background: var(--surface); border: 1px solid var(--control-border); border-radius: 8px;
   }
+  .panel .field { background: color-mix(in srgb, var(--surface) 60%, transparent); }
   textarea.field { padding-block: 10px; }
   @media (min-width: 1024px) { .field { font-size: 14px; } }
   .btn {
@@ -108,8 +149,8 @@
   }
 }
 
-@supports not (backdrop-filter: blur(1px)) { :root { --panel-bg: var(--surface); } }
-@media (prefers-reduced-transparency: reduce) { :root { --panel-bg: var(--surface); } .panel { backdrop-filter: none; } }
+@supports not (backdrop-filter: blur(1px)) { :root, .panel-read { --panel-bg: var(--surface); } }
+@media (prefers-reduced-transparency: reduce) { :root, .panel-read { --panel-bg: var(--surface); } .panel::before { backdrop-filter: none; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 
 /* Map attribution stays visible in both themes. */
@@ -118,3 +159,5 @@
 .maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib { background: var(--glass); color: var(--text); border-radius: 8px; }
 .maplibregl-map .maplibregl-ctrl-attrib a { color: var(--text); }
 .dark .maplibregl-ctrl-attrib-button { filter: invert(1); }
+/* One line on narrow phones, so it stays clear of the compass. */
+@media (max-width: 1023px) { .maplibregl-map .maplibregl-ctrl-attrib-inner { font-size: 11px; white-space: nowrap; } }

@@ -59,11 +59,11 @@ function MapPage() {
       )}
       {desktop ? (
         <>
-          <section aria-label="Job list" className="panel absolute top-20 bottom-4 left-4 z-10 flex w-[360px] flex-col p-4">
+          <section aria-label="Job list" className="panel panel-read absolute top-20 bottom-4 left-4 z-10 flex w-[360px] flex-col p-4">
             <Filters controls={controls} />
             <div className="-mr-2 min-h-0 flex-1 overflow-y-auto pr-2">{list}</div>
           </section>
-          {detail && <section aria-label="Job details" key={job.id} className="panel absolute top-20 right-4 bottom-4 z-10 w-[400px] overflow-y-auto p-5">{detail}</section>}
+          {detail && <section aria-label="Job details" key={job.id} className="panel panel-read absolute top-20 right-4 bottom-4 z-10 w-[400px] overflow-hidden"><div className="h-full overflow-y-auto p-5">{detail}</div></section>}
         </>
       ) : (
         <BottomSheet key={job?.id ?? 'list'} snap={snap} onSnap={setSnap} label={job ? 'Job details' : 'Job list'}>

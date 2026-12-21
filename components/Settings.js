@@ -37,8 +37,8 @@ export function Settings({ open, onClose }) {
   };
 
   return (
-    <dialog ref={dialog} onClose={onClose} onClick={(event) => { if (event.target === dialog.current) onClose(); }} aria-labelledby="settings-title" className="m-auto w-[min(440px,calc(100%-32px))] rounded-3xl border border-divider bg-surface p-0 text-text shadow-2xl backdrop:bg-black/40">
-      <div className="space-y-6 p-5">
+    <dialog ref={dialog} onClose={onClose} onClick={(event) => { if (event.target === dialog.current) onClose(); }} aria-labelledby="settings-title" className="panel panel-read fixed m-auto w-[min(440px,calc(100%-32px))] overflow-hidden bg-transparent p-0 text-text backdrop:bg-black/25">
+      <div className="max-h-[calc(100dvh-32px)] space-y-6 overflow-y-auto p-5">
         <div className="flex items-center justify-between">
           <h2 id="settings-title" className="text-lg font-semibold">Settings</h2>
           <button type="button" onClick={onClose} aria-label="Close settings" className="btn btn-icon"><X size={18} aria-hidden /></button>
