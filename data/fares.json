@@ -2098,6 +2098,45 @@
     "checked": "2026-12-21"
    }
   },
+  "bts-green": {
+   "name": "BTS Green Lines (Sukhumvit and Silom)",
+   "rule": {
+    "type": "bts-green",
+    "core": {
+     "stations": "N8 Mo Chit to E9 On Nut, W1 National Stadium to S6 Saphan Taksin, plus S7 Krung Thon Buri and S8 Wongwian Yai",
+     "fares": null,
+     "note": "Existing BTS rate (อัตราเดิม). The notice gives no figures; table still needed."
+    },
+    "extension": {
+     "stations": "N8 Mo Chit to N24 Khu Khot, E9 On Nut to E23 Kheha, S8 Wongwian Yai to S12 Bang Wa",
+     "fares": [
+      17,
+      17,
+      19,
+      22,
+      24,
+      27,
+      29,
+      32,
+      34,
+      37,
+      39,
+      42,
+      44,
+      45
+     ],
+     "note": "fares[n] is the fare for n stations travelled within the extension (0 and 1 both cost 17); 13 or more cost 45."
+    },
+    "combinedMax": 65,
+    "combinedNote": "A trip using both core and extension stations pays the core fare plus the extension fare, at most 65 baht."
+   },
+   "source": {
+    "title": "BTS notice: fares set by the BMA on the Green Line extensions, effective 1 November 2025 (BTS Skytrain Facebook page)",
+    "url": "https://www.facebook.com/photo/?fbid=1237480155081911&set=pcb.1237489118414348",
+    "effective": "2025-11-01",
+    "checked": "2026-12-21"
+   }
+  },
   "srt-red": {
    "name": "SRT Red Lines (Dark Red and Light Red share one fare table)",
    "rule": {
@@ -2367,8 +2406,7 @@
   "checked": "2026-12-21"
  },
  "missing": [
-  "bts-sukhumvit",
-  "bts-silom",
+  "bts-green core fares",
   "bts-gold",
   "arl"
  ]

@@ -37,5 +37,8 @@ describe('fare data', () => {
     expect(fare('mrt-pink', 'PK29', 'PK30')).toBe(18);
     expect(fare('srt-red', 'Bang Son', 'Rangsit')).toBe(42);
     expect(fares.systems['mrt-blue'].rule.fares.at(-1)).toBe(44);
+    const extension = fares.systems['bts-green'].rule.extension.fares;
+    expect([extension[0], extension[1], extension[5], extension[12], extension.at(-1)]).toEqual([17, 17, 27, 44, 45]);
+    expect(fares.systems['bts-green'].rule.combinedMax).toBe(65);
   });
 });
