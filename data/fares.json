@@ -2104,8 +2104,24 @@
     "type": "bts-green",
     "core": {
      "stations": "N8 Mo Chit to E9 On Nut, W1 National Stadium to S6 Saphan Taksin, plus S7 Krung Thon Buri and S8 Wongwian Yai",
-     "fares": null,
-     "note": "Existing BTS rate (อัตราเดิม). The notice gives no figures; table still needed."
+     "fares": [
+      17,
+      25,
+      28,
+      32,
+      35,
+      40,
+      43,
+      47
+     ],
+     "note": "fares[n-1] is the fare for n stations travelled within the core; 8 or more cost 47. Entering and leaving at one station is taken as the 1-station fare.",
+     "source": {
+      "title": "Ananda Development blog, BTS fares (estimate for 2026, not a BTS notice)",
+      "url": "https://www.ananda.co.th/blog/thegenc/%E0%B8%84%E0%B9%88%E0%B8%B2%E0%B9%82%E0%B8%94%E0%B8%A2%E0%B8%AA%E0%B8%B2%E0%B8%A3-bts/",
+      "verified": false,
+      "checked": "2026-12-21",
+      "conflict": "The article gives a 62-baht ceiling; the later BTS notice for 1 November 2025 sets 65 baht for core plus extension, which is used here."
+     }
     },
     "extension": {
      "stations": "N8 Mo Chit to N24 Khu Khot, E9 On Nut to E23 Kheha, S8 Wongwian Yai to S12 Bang Wa",
@@ -2135,6 +2151,22 @@
     "url": "https://www.facebook.com/photo/?fbid=1237480155081911&set=pcb.1237489118414348",
     "effective": "2025-11-01",
     "checked": "2026-12-21"
+   }
+  },
+  "bts-gold": {
+   "name": "Gold Line",
+   "rule": {
+    "type": "flat",
+    "fare": 17,
+    "note": "One fare for any trip. Paid separately from the BTS Green Lines at Krung Thon Buri."
+   },
+   "source": {
+    "title": "Krungthep Thanakom notice reported by Daily News: 16 to 17 baht from 1 January 2026",
+    "url": "https://www.dailynews.co.th/news/5407119/",
+    "effective": "2026-01-01",
+    "verified": false,
+    "checked": "2026-12-21",
+    "conflict": "The Ananda blog still gives 16 baht (the 2023 rate)."
    }
   },
   "srt-red": {
@@ -2406,8 +2438,6 @@
   "checked": "2026-12-21"
  },
  "missing": [
-  "bts-green core fares",
-  "bts-gold",
   "arl"
  ]
 }

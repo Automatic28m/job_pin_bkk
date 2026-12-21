@@ -7,6 +7,7 @@ describe('fare data', () => {
   it('gives every system a source and the date it was checked', () => {
     for (const system of Object.values(fares.systems)) {
       expect(system.source.url).toMatch(/^https:\/\//);
+      expect(system.rule.core?.source?.url ?? system.source.url).toMatch(/^https:\/\//);
       expect(system.source.checked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
   });
@@ -40,5 +41,7 @@ describe('fare data', () => {
     const extension = fares.systems['bts-green'].rule.extension.fares;
     expect([extension[0], extension[1], extension[5], extension[12], extension.at(-1)]).toEqual([17, 17, 27, 44, 45]);
     expect(fares.systems['bts-green'].rule.combinedMax).toBe(65);
+    expect(fares.systems['bts-green'].rule.core.fares).toEqual([17, 25, 28, 32, 35, 40, 43, 47]);
+    expect(fares.systems['bts-gold'].rule.fare).toBe(17);
   });
 });
