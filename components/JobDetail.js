@@ -7,6 +7,7 @@ import { isMapped } from '@/lib/geo';
 import { describeAge, getFreshness } from '@/lib/freshness';
 import { formatExperience, formatSalary, getFit } from '@/lib/jobs';
 import { Avatar, FitBadge, FreshnessBadge, Salary } from './Badges';
+import { Commute } from './Commute';
 import { Place } from './JobList';
 import { StatusSelect } from './StatusSelect';
 import { useTracking } from './TrackingProvider';
@@ -152,6 +153,8 @@ export function JobDetail({ job, onClose }) {
           {!estimated && !salary.basis && company.size.origin !== 'research' && !location.note && <p className="text-muted">No extra information.</p>}
         </dl>
       </Section>
+
+      {ready && <Commute job={job} />}
 
       {ready && <Tracking key={job.id} job={job} />}
 

@@ -299,6 +299,27 @@ test.describe('desktop', () => {
     await expect(page.getByText(/km straight line/).first()).toBeVisible();
   });
 
+  test('shows the train fare from home and the cost per month', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem('jobpin:v1', JSON.stringify({ version: 1, home: { lat: 13.8026, lng: 100.5538 }, applications: {} }));
+      window.localStorage.setItem('jobpin:work-days', '5');
+    });
+    await page.goto('/?job=jobthai-1974720');
+    const commute = page.getByRole('region', { name: 'Commute by train' });
+    await expect(commute.getByText('Cheapest route', { exact: true })).toBeVisible();
+    await expect(commute.getByText('Mo Chit → Chit Lom')).toBeVisible();
+    await expect(commute.getByText('Per month')).toBeVisible();
+    const month = commute.locator('dd').nth(2);
+    const five = await month.textContent();
+    await commute.getByLabel('Work days per week').selectOption('6');
+    await expect(month).not.toHaveText(five);
+  });
+
+  test('asks for a home before showing the train fare', async ({ page }) => {
+    await page.goto('/?job=jobthai-1974720');
+    await expect(page.getByRole('region', { name: 'Commute by train' }).getByRole('link', { name: 'Set home on map' })).toBeVisible();
+  });
+
   test('keeps the list working when the map cannot load', async ({ page }) => {
     await page.route('https://tiles.openfreemap.org/**', (route) => route.abort());
     await page.goto('/');
