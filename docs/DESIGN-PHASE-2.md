@@ -377,7 +377,7 @@ Supabase
 2. Groq API key
 3. Google OAuth Client ID และ Client Secret จาก Google Cloud Console
 
-ผู้ใช้ต้องใส่ key ทั้งหมดใน Supabase secrets หรือไฟล์ `.env.local` ในเครื่องด้วยตนเอง และไม่ส่ง key ในการสนทนา
+ผู้ใช้ต้องใส่ key ทั้งหมดใน Supabase secrets หรือไฟล์ `.env.local` ในเครื่องด้วยตนเอง และห้ามส่ง key ผ่านข้อความ อีเมล หรือช่องทางอื่น
 
 ## 15. สิ่งที่ผู้พัฒนาตัดสินใจได้
 
